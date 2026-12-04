@@ -1,16 +1,20 @@
 'use client';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bell, Blocks, Circle, Download, FileCode, FilePen, FileText, Folder, FolderPlus, Gamepad2, GripVertical, Hand, Hash, Lightbulb, MousePointerClick, Plus, RotateCcw, Square, Store, Timer, Trash2, Triangle, Type, Vibrate, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import { BLOCKS, BUTTONS, COLORS, KINDS, boot, canDrop, defaults, edit, fileName, findBlock, insert, moveTo, newBlock, shift, step, studioFiles, userPath } from '@/lib/studio';
+import { ArrowDown, ArrowUp, Bell, Blocks, Download, FileCode, FilePen, FileText, Folder, FolderPlus, Gamepad2, GripVertical, Hand, Hash, Lightbulb, MousePointerClick, Plus, RotateCcw, Store, Timer, Trash2, Type, Vibrate } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import Console from './Console';
+import { drawIcon } from '@/lib/icon';
+import { pngRGB } from '@/lib/png';
+import { parseFont } from '@/lib/sim';
+import { BLOCKS, BUTTONS, COLORS, KINDS, canDrop, defaults, edit, fileName, findBlock, insert, moveTo, newBlock, shift, studioFiles, userPath } from '@/lib/studio';
 import { zip } from '@/lib/zip';
 
 const ICONS = { text: Type, counter: Hash, add: Plus, pressed: MousePointerClick, held: Hand, light: Lightbulb, rumble: Vibrate, notify: Bell, log: FileText, mkdir: FolderPlus, write: FilePen, wait: Timer };
 const KIND_ICONS = { blocks: Blocks, pad: Gamepad2, files: Folder, store: Store };
-const PAD_ICONS = { CROSS: X, CIRCLE: Circle, SQUARE: Square, TRIANGLE: Triangle, UP: ArrowUp, DOWN: ArrowDown, LEFT: ArrowLeft, RIGHT: ArrowRight };
+const ICON_COLORS = ['2f6fd6', '0c716d', '8a3d8f', 'a8452a', '3d4554', '111318'];
 const KEY = 'oo-studio-v1';
 const DRAG = 'application/x-oo-block';
 
-export default function Studio({ s, t, sources, shots }) {
+export default function Studio({ s, t, sources }) {
   const [state, setState] = useState(defaults);
   const [ready, setReady] = useState(false);
   const [zone, setZone] = useState('loop');
@@ -25,6 +29,33 @@ export default function Studio({ s, t, sources, shots }) {
     setReady(true);
   }, []);
   useEffect(() => { if (ready) try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }, [state, ready]);
+
+  const iconCanvas = useRef(null);
+  const font = useMemo(() => parseFont(sources.font), [sources.font]);
+
+  useEffect(() => {
+    const draw = (image) => iconCanvas.current && drawIcon(iconCanvas.current, { title: state.title, color: state.iconColor, image });
+    document.fonts.load("600 200px 'Geist Sans'").finally(() => {
+      if (!state.iconImage) return draw(null);
+      const img = new Image();
+      img.onload = () => draw(img);
+      img.src = state.iconImage;
+    });
+  }, [state.title, state.iconColor, state.iconImage]);
+
+  const pickIcon = async (file) => {
+    if (!file) return;
+    try {
+      const bitmap = await createImageBitmap(file);
+      const canvas = Object.assign(document.createElement('canvas'), { width: 512, height: 512 });
+      const side = Math.min(bitmap.width, bitmap.height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = `#${state.iconColor}`;
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, 512, 512);
+      set({ iconImage: canvas.toDataURL('image/png') });
+    } catch { /* fichier illisible : on garde l'icône actuelle */ }
+  };
 
   const set = (patch) => setState((prev) => ({ ...prev, ...patch }));
   const setProgram = (fn) => setState((prev) => ({ ...prev, program: fn(prev.program) }));
@@ -93,8 +124,10 @@ export default function Studio({ s, t, sources, shots }) {
     if (own >= 0) set({ files: state.files.map((f, i) => (i === own ? { ...f, content: text } : f)) });
     else set({ edits: { ...state.edits, [current[0]]: text } });
   };
+  const catalog = built.files.find(([path]) => path === 'catalog.example.txt')?.[1] || '';
   const download = () => {
-    const url = URL.createObjectURL(zip(built.files.map(([path, text]) => [`${built.dir}/${path}`, text])));
+    const pixels = iconCanvas.current.getContext('2d').getImageData(0, 0, 512, 512).data;
+    const url = URL.createObjectURL(zip([...built.files, ['icon0.png', pngRGB(512, 512, pixels)]].map(([path, data]) => [`${built.dir}/${path}`, data])));
     Object.assign(document.createElement('a'), { href: url, download: `${built.dir}.zip` }).click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -120,29 +153,40 @@ export default function Studio({ s, t, sources, shots }) {
       </div>
       {!/^[A-Z]{4}\d{5}$/.test(state.titleId) && <p className="meta">{t.projBadId}</p>}
 
-      {state.kind === 'blocks' ? (
+      <h2>{s.icon}</h2>
+      <div className="iconpick">
+        <canvas ref={iconCanvas} aria-label={s.icon} />
+        <div>
+          <span className="swatches">{ICON_COLORS.map((c) => <button type="button" key={c} aria-label={`#${c}`} aria-pressed={state.iconColor === c && !state.iconImage} style={{ background: `#${c}` }} onClick={() => set({ iconColor: c, iconImage: null })} />)}</span>
+          <label className="file">{s.iconFile}<input type="file" accept="image/png,image/jpeg" onChange={(e) => pickIcon(e.target.files[0])} /></label>
+        </div>
+      </div>
+
+      {state.kind === 'blocks' && (
         <>
           <h2>{s.palette}</h2>
           <div className="palette">
             {Object.keys(BLOCKS).map((type) => <button type="button" key={type} draggable onDragStart={dragData(`new:${type}`)} onClick={() => add(type)}><BlockIcon type={type} />{s[`b_${type}`]}</button>)}
           </div>
           <p className="meta">{s.target}</p>
-          <div className="workbench">
-            <div>
-              <h3>{s.start}</h3>
-              {list(state.program.start, 'start')}
-              <h3>{s.loop}</h3>
-              {list(state.program.loop, 'loop')}
-            </div>
-            {ready && <Preview s={s} program={state.program} title={state.title} />}
-          </div>
         </>
-      ) : (
-        <figure className="shot">
-          <img src={shots[state.kind]} alt={s[`k_${state.kind}`]} width="960" height="540" />
-          <figcaption>{s.shotNote}</figcaption>
-        </figure>
       )}
+      <div className={state.kind === 'blocks' ? 'workbench' : 'solo'}>
+        {state.kind === 'blocks' && (
+          <div>
+            <h3>{s.start}</h3>
+            {list(state.program.start, 'start')}
+            <h3>{s.loop}</h3>
+            {list(state.program.loop, 'loop')}
+          </div>
+        )}
+        {ready && (
+          <div className="preview">
+            <h3>{s.preview}</h3>
+            <Console key={state.kind} s={s} state={state} font={font} catalog={catalog} />
+          </div>
+        )}
+      </div>
 
       <h2>{s.files}</h2>
       <div className="editor">
@@ -170,53 +214,6 @@ export default function Studio({ s, t, sources, shots }) {
       <figure className="code"><figcaption><span>terminal</span><button type="button" data-copy>{t.copy}</button></figcaption><pre><code>{`unzip ${built.dir}.zip\ncd ${built.dir}\nsh prepare.sh\nmake`}</code></pre></figure>
       <p className="meta">{t.projNote} {s.saved}</p>
     </>
-  );
-}
-
-function Preview({ s, program, title }) {
-  const sim = useRef(null);
-  const held = useRef(new Set());
-  const pressed = useRef(new Set());
-  const [view, setView] = useState({ screen: [], state: { notes: [], rumble: 0, light: null } });
-  const latest = useRef(program);
-  latest.current = program;
-  const restart = () => { sim.current = boot(latest.current); };
-
-  useEffect(() => {
-    restart();
-    const timer = setInterval(() => {
-      const r = step(latest.current, sim.current, held.current, pressed.current);
-      sim.current = r.state;
-      pressed.current = new Set();
-      setView(r);
-    }, 100);
-    return () => clearInterval(timer);
-  }, []);
-
-  const press = (b) => { held.current.add(b); pressed.current.add(b); };
-  const release = (b) => held.current.delete(b);
-
-  return (
-    <div className="preview">
-      <h3>{s.preview}</h3>
-      <div className={`screen${view.state.rumble ? ' buzz' : ''}`}>
-        <strong>{title}</strong>
-        {view.screen.map((l, i) => <div key={i} className={l.big ? 'big' : ''} style={{ color: `#${l.color}` }}>{l.text}</div>)}
-        <ul>{view.state.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>
-      </div>
-      <div className="lightbar" style={{ background: view.state.light ? `#${view.state.light}` : 'transparent' }} />
-      <div className="vpad">
-        {BUTTONS.map((b) => {
-          const Icon = PAD_ICONS[b];
-          return (
-          <button type="button" key={b} className={`pb-${b}`} aria-label={b} onPointerDown={() => press(b)} onPointerUp={() => release(b)} onPointerLeave={() => release(b)} onPointerCancel={() => release(b)}
-            onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) press(b); }} onKeyUp={() => release(b)}>{Icon ? <Icon aria-hidden="true" /> : b}</button>
-          );
-        })}
-      </div>
-      <button type="button" onClick={restart}><RotateCcw aria-hidden="true" />{s.restart}</button>
-      <p className="meta">{s.previewNote}</p>
-    </div>
   );
 }
 

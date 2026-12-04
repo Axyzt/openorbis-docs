@@ -33,7 +33,7 @@ npm run sync -- ../OpenOrbis-PS4-Toolchain $OO_PS4_TOOLCHAIN/lib
 
 ## Atelier (/fr/studio/)
 
-Blocs : `lib/studio.js`. Modèles C++ et couche écran : `content/studio/`. Les images `public/studio/*.png` sont rendues sur PC avec des fonctions console simulées. Rien n’a été testé sur une PS4.
+Blocs : `lib/studio.js`. Modèles C++ et couche écran : `content/studio/`. L’aperçu console (`lib/sim.js`, `components/Console.js`) reproduit à la main le dessin des modèles C++ : modifier l’un oblige à modifier l’autre. Rien n’a été testé sur une PS4.
 
 ## Mise en ligne et synchronisation
 
