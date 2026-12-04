@@ -1,0 +1,43 @@
+name: Synchroniser avec OpenOrbis
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Cloner le toolchain avec tout l'historique
+        run: git clone https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain "$RUNNER_TEMP/toolchain"
+      - name: Télécharger les stubs de la dernière release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          gh release download -R OpenOrbis/OpenOrbis-PS4-Toolchain -p 'toolchain-llvm-18*.tar.gz' -D "$RUNNER_TEMP/release"
+          tar -xzf "$RUNNER_TEMP"/release/*.tar.gz -C "$RUNNER_TEMP/release"
+      - run: npm ci
+      - run: npm run sync -- "$RUNNER_TEMP/toolchain" "$RUNNER_TEMP/release/OpenOrbis/PS4Toolchain/lib"
+      - name: Commiter les données si elles ont changé
+        run: |
+          git add data
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Synchronisation avec OpenOrbis"
+          git push
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out

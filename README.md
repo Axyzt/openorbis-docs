@@ -31,6 +31,14 @@ npm run sync -- ../OpenOrbis-PS4-Toolchain $OO_PS4_TOOLCHAIN/lib
 
 `nm` doit être installé.
 
+## Synchronisation automatique
+
+`.github/workflows/sync.yml` relance chaque jour l'extraction depuis le dépôt OpenOrbis, commite `data/` s'il a changé et reconstruit le site (disponible en artefact `site`). Il faut pousser ce projet sur GitHub et autoriser l'écriture au workflow (Settings, Actions, Workflow permissions). Le déploiement reste à ajouter selon l'hébergeur. Ce workflow n'a pas encore été exécuté.
+
+La page Historique compare aussi en direct avec l'API GitHub et liste les commits pas encore intégrés.
+
+Les guides et les fiches rédigées à la main ne se mettent pas à jour seuls.
+
 ## Modifier
 
 - `content/<langue>/*.md` : les guides.
