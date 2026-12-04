@@ -178,3 +178,41 @@ dialog::backdrop { background: rgb(0 0 0 / 0.55); }
   .log small { display: none; }
   .lookup td:nth-child(2), .lookup th:nth-child(2) { display: none; }
 }
+
+/* Arrondis : plus le bloc est grand, plus le rayon l'est. */
+:root { --r-s: 6px; --r-m: 10px; --r-l: 14px; --r-xl: 18px; }
+input, textarea, select, button { border-radius: var(--r-m); }
+figcaption button { border-radius: var(--r-s); }
+kbd { border-radius: var(--r-s); }
+:not(pre) > code { border-radius: var(--r-s); }
+.prose :not(pre) > code { background: var(--surface); padding: 1px 6px; }
+figure.code, .diff { border-radius: var(--r-l); overflow: hidden; }
+.diff { scroll-margin-top: calc(var(--top) + 16px); }
+figcaption { padding-left: 14px; }
+.table, .facts { border: 1px solid var(--line); border-radius: var(--r-l); }
+.table th, .table td { padding-left: 14px; }
+.table th { background: var(--surface); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.facts { overflow: hidden; }
+.facts dt, .facts dd { padding-left: 14px; }
+.facts dd { padding-right: 14px; }
+.facts dt:last-of-type, .facts dd:last-of-type { border-bottom: 0; }
+.callout { border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent); border-radius: var(--r-l); }
+.callout.warn { border-color: color-mix(in srgb, var(--amber) 40%, transparent); }
+.body { border: 1px solid var(--line); border-radius: var(--r-m); }
+.side a { margin: 1px 8px; padding: 4px 10px; border: 0; border-radius: var(--r-m); }
+.side p { padding-left: 2px; }
+.side a:hover { background: var(--surface); }
+.side a[aria-current] { background: color-mix(in srgb, var(--blue) 18%, transparent); }
+.lookup input { border-radius: var(--r-l); }
+.symbols code { display: inline-block; padding: 1px 4px; }
+dialog.search { border-radius: var(--r-xl); padding: 12px; }
+.search ul button { border: 0; border-radius: var(--r-m); }
+.search ul button.on, .search ul button:hover { background: color-mix(in srgb, var(--blue) 18%, transparent); }
+.log li { border-radius: var(--r-s); }
+.log li > code { background: var(--surface); padding: 0 7px; }
+.filelist { border: 1px solid var(--line); border-radius: var(--r-l); }
+.filelist li { padding: 7px 14px; }
+.filelist li:last-child { border-bottom: 0; }
+.pager a { border: 1px solid var(--line); border-radius: var(--r-l); padding: 10px 14px; }
+.pager a:hover { border-color: var(--blue); text-decoration: none; }
