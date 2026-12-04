@@ -261,3 +261,58 @@ input[aria-invalid='true'] { border-color: var(--amber); }
 button.primary { background: var(--blue); border-color: var(--blue); color: #08111f; font-weight: 600; padding: 9px 18px; }
 .file { margin: 10px 0; }
 .file input { display: block; margin-top: 4px; max-width: 100%; }
+
+/* Atelier */
+.page.wide { max-width: 1120px; }
+.kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 16px 0; }
+.kinds button { text-align: left; padding: 12px 14px; border-radius: var(--r-l); display: block; align-content: start; }
+.kinds b { display: block; color: var(--strong); }
+.kinds span { display: block; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.kinds button[aria-pressed='true'] { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 18%, transparent); }
+.g-screen { --g: #5a9cff; } .g-logic { --g: #ffc857; } .g-events { --g: #ff7ad9; } .g-pad { --g: #46c98b; } .g-system { --g: #9aa8c0; } .g-files { --g: #ff9361; }
+.palette { display: flex; flex-wrap: wrap; gap: 8px; }
+.palette button { border-left: 5px solid var(--g); cursor: grab; }
+.workbench { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+@media (max-width: 1180px) { .workbench { grid-template-columns: minmax(0, 1fr); } }
+.zone { border: 1px dashed var(--line); border-radius: var(--r-l); padding: 8px; min-height: 52px; }
+.zone.on { border: 1px solid var(--blue); }
+.zone .empty { margin: 6px; font-size: 13px; color: var(--muted); }
+.block { background: color-mix(in srgb, var(--g) 14%, transparent); border: 1px solid color-mix(in srgb, var(--g) 45%, transparent); border-radius: var(--r-m); padding: 6px 8px; margin-bottom: 6px; }
+.block:last-child { margin-bottom: 0; }
+.block .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.block b { font-weight: 600; font-size: 14px; color: var(--strong); }
+.block input, .block select { color: var(--text); padding: 3px 8px; font-size: 14px; max-width: 100%; }
+.block input { width: 180px; }
+.block input.num { width: 90px; }
+.block .zone { margin-top: 6px; }
+.grip { cursor: grab; color: var(--muted); user-select: none; }
+.tools { margin-left: auto; display: flex; gap: 4px; }
+.tools button { padding: 0 9px; min-height: 28px; }
+.swatches { display: flex; gap: 4px; }
+.swatches button { width: 22px; height: 22px; min-height: 0; padding: 0; border-radius: 50%; border: 2px solid transparent; }
+.swatches button[aria-pressed='true'] { border-color: #fff; box-shadow: 0 0 0 2px #000 inset; }
+.preview { position: sticky; top: 64px; min-width: 0; }
+@media (max-width: 1180px) { .preview { position: static; } }
+.screen { aspect-ratio: 16 / 9; background: #0f1420; border: 1px solid var(--line); border-radius: var(--r-m); padding: 4%; font: 12px/1.7 'IBM Plex Mono', monospace; color: #e8edf7; overflow: hidden; position: relative; }
+.screen strong { display: block; font-size: 17px; margin-bottom: 6px; }
+.screen .big { font-size: 18px; }
+.screen ul { position: absolute; right: 8px; bottom: 6px; margin: 0; padding: 0; list-style: none; text-align: right; font-size: 11px; color: #8793a8; }
+.screen.buzz { animation: buzz 0.12s linear infinite; }
+@keyframes buzz { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .screen.buzz { animation: none; outline: 2px solid var(--amber); } }
+.lightbar { height: 8px; border-radius: 4px; margin: 8px 20%; border: 1px solid var(--line); }
+.vpad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px; }
+.vpad button { font-size: 11px; padding: 6px 2px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.vpad button:active { background: var(--blue); color: #08111f; }
+.shot { margin: 16px 0; }
+.shot img { width: 100%; height: auto; border-radius: var(--r-l); border: 1px solid var(--line); }
+.shot figcaption { font-size: 13px; color: var(--muted); }
+.editor { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 12px; align-items: start; }
+@media (max-width: 800px) { .editor { grid-template-columns: minmax(0, 1fr); } }
+.editor ul { list-style: none; margin: 0 0 10px; padding: 0; }
+.editor li button { width: 100%; text-align: left; background: transparent; border-color: transparent; font: 13px 'IBM Plex Mono', monospace; overflow-wrap: anywhere; }
+.editor li button[aria-current='true'] { background: color-mix(in srgb, var(--blue) 22%, transparent); }
+.editor form { display: flex; gap: 6px; }
+.editor form input { min-width: 0; flex: 1; color: var(--text); }
+.editor textarea { width: 100%; font: 13px/1.5 'IBM Plex Mono', monospace; }
+.finish { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 12px; }

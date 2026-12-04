@@ -31,6 +31,10 @@ npm run sync -- ../OpenOrbis-PS4-Toolchain $OO_PS4_TOOLCHAIN/lib
 
 `nm` doit être installé.
 
+## Atelier (/fr/studio/)
+
+Blocs : `lib/studio.js`. Modèles C++ et couche écran : `content/studio/`. Les images `public/studio/*.png` sont rendues sur PC avec des fonctions console simulées. Rien n’a été testé sur une PS4.
+
 ## Mise en ligne et synchronisation
 
 Voir [METTRE-EN-LIGNE.md](METTRE-EN-LIGNE.md). La page Historique compare aussi en direct avec l'API GitHub. Les guides et les fiches rédigées à la main ne se mettent pas à jour seuls.

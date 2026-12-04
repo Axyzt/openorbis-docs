@@ -1,3 +1,4 @@
+import { studioText } from '@/lib/studio-i18n';
 import Link from 'next/link';
 import Lookup from '@/components/Lookup';
 import { CommitList } from '@/components/Commits';
@@ -25,6 +26,7 @@ export default async function Home({ params }) {
       <p className="lead">{t.homeLead}</p>
       <Lookup lang={lang} t={t} />
       <div className="actions">
+        <Link href={`/${lang}/studio/`}><b>{studioText(lang).page}</b><span>{studioText(lang).lead}</span></Link>
         <Link href={`/${lang}/new/`}><b>{t.projPage}</b><span>{t.projLead}</span></Link>
         <Link href={`/${lang}/libs/`}><b>{t.libsPage}</b><span>{t.libsPaste}</span></Link>
       </div>

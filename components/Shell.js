@@ -58,7 +58,7 @@ export default function Shell({ lang, t, groups, children }) {
       </header>
       <nav className={`side ${menu ? 'open' : ''}`} aria-label={t.menu}>
         <p>{t.tools}</p>
-        <ul>{[['new', t.projPage], ['libs', t.libsPage]].map(([p, label]) => item(`/${lang}/${p}/`, label))}</ul>
+        <ul>{[['studio', lang === 'fr' ? 'Atelier à blocs' : lang === 'es' ? 'Taller de bloques' : lang === 'nl' ? 'Blokkenatelier' : 'Block studio'], ['new', t.projPage], ['libs', t.libsPage]].map(([p, label]) => item(`/${lang}/${p}/`, label))}</ul>
         <p>{t.reference}</p>
         <ul>{ref.map(([p, label]) => item(`/${lang}/${p}/`, label))}</ul>
         {groups.map((g) => (
