@@ -42,14 +42,21 @@ export default function Shell({ lang, t, groups, children }) {
   const item = (href, label) => (
     <li key={href}><Link href={href} prefetch={false} aria-current={path === href ? 'page' : undefined}>{label}</Link></li>
   );
+  const [, , section, slug] = path.split('/');
+  const TOOLS = [['studio', { fr: 'Atelier à blocs', en: 'Block studio', es: 'Taller de bloques', nl: 'Blokkenatelier' }[lang]], ['new', t.projPage], ['libs', t.libsPage]];
+  const at = section === 'docs' ? groups.findIndex((g) => g.items.some((p) => p.slug === slug)) : -1;
+  const sec = TOOLS.some(([p]) => p === section) ? 'tools' : at >= 0 ? `g${at}` : section ? 'ref' : 'g0';
+  const group = (id, title, open, children) => (
+    <details className="grp" key={id} data-sec={id} open={open}><summary>{title}</summary><ul>{children}</ul></details>
+  );
   const ref = [['api', t.api], ['history', t.history], ['errors', t.errors], ['sysmodules', t.sysmodules], ['nid', t.nid], ['changelog', t.changelog], ['ai', t.ai]];
 
   return (
-    <>
+    <div className="app" data-sec={sec}>
       <a className="skip" href="#content">{t.skip}</a>
       <header className="top">
         <button type="button" className="burger" aria-expanded={menu} aria-label={t.menu} onClick={() => setMenu(!menu)}><span /><span /><span /></button>
-        <Link href={`/${lang}/`} className="brand">OpenOrbis <small>PS4</small></Link>
+        <Link href={`/${lang}/`} className="brand"><img src="/icon.svg" alt="" /><span>OpenOrbis</span> <small>PS4</small></Link>
         <Search lang={lang} t={t} />
         <select className="langs" value={lang} onChange={(e) => switchTo(e.target.value)} aria-label={t.language}>
           {LANGS.map((l) => <option key={l} value={l}>{LANG_NAMES[l]}</option>)}
@@ -57,19 +64,12 @@ export default function Shell({ lang, t, groups, children }) {
         <a className="repo" href="https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain" target="_blank" rel="noreferrer">GitHub</a>
       </header>
       <nav className={`side ${menu ? 'open' : ''}`} aria-label={t.menu}>
-        <p>{t.tools}</p>
-        <ul>{[['studio', lang === 'fr' ? 'Atelier à blocs' : lang === 'es' ? 'Taller de bloques' : lang === 'nl' ? 'Blokkenatelier' : 'Block studio'], ['new', t.projPage], ['libs', t.libsPage]].map(([p, label]) => item(`/${lang}/${p}/`, label))}</ul>
-        <p>{t.reference}</p>
-        <ul>{ref.map(([p, label]) => item(`/${lang}/${p}/`, label))}</ul>
-        {groups.map((g) => (
-          <div key={g.title}>
-            <p>{g.title}</p>
-            <ul>{g.items.map((p) => item(`/${lang}/docs/${p.slug}/`, p.title))}</ul>
-          </div>
-        ))}
+        {group('tools', t.tools, sec === 'tools' || !section, TOOLS.map(([p, label]) => item(`/${lang}/${p}/`, label)))}
+        {group('ref', t.reference, sec === 'ref' || !section, ref.map(([p, label]) => item(`/${lang}/${p}/`, label)))}
+        {groups.map((g, i) => group(`g${i}`, g.title, at === i || (!section && i === 0), g.items.map((p) => item(`/${lang}/docs/${p.slug}/`, p.title))))}
       </nav>
       {menu && <button type="button" className="veil" aria-label={t.menu} onClick={() => setMenu(false)} />}
       <main id="content">{children}</main>
-    </>
+    </div>
   );
 }

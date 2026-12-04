@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { findSymbols, loadSymbols, symbolUrl } from './symbols';
 
-export default function Lookup({ lang, t }) {
+export default function Lookup({ lang, t, count = 7 }) {
   const [list, setList] = useState(null);
   const [failed, setFailed] = useState(false);
   const [q, setQ] = useState('scePad');
   useEffect(() => { loadSymbols().then(setList).catch(() => setFailed(true)); }, []);
-  const rows = findSymbols(list, q, 7);
+  const rows = findSymbols(list, q, count);
   return (
     <div className="lookup">
       <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="scePadOpen" aria-label={t.homeTitle} spellCheck="false" autoComplete="off" />
