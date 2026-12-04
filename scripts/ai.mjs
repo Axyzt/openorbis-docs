@@ -89,6 +89,9 @@ export function aiExports() {
     for (const p of pages(lang)) out(`public/ai/${lang}/docs/${p.slug}.md`, `# ${p.title}\n\n${localLinks(doc(lang, p.slug).source, lang)}`);
   }
 
+  const official = json('upstream');
+  for (const d of official) out(`public/ai/official/${d.slug}.md`, `<!-- ${d.url} -->\n\n${d.body.replace(/\]\(\//g, `](https://github.com/OpenOrbis/${d.group === 'tools' ? d.repo : 'OpenOrbis-PS4-Toolchain'}/blob/master/`)}\n`);
+
   for (const l of ['fr', 'en']) {
     const w = W[l];
     for (const h of api) out(`public/ai/${l}/api/${h.slug}.md`, headerDoc(h, l));
@@ -104,6 +107,7 @@ export function aiExports() {
     let all = `# ${w.title}\n\nSource: ${REPO} @ ${stats.commit} (${stats.date}). ${stats.headers} headers, ${stats.functions} functions, ${stats.known} with a prototype, ${stats.commits} commits.\n\n${w.how}\n\n`;
     all += `## ${w.guidesPart}\n\n`;
     for (const g of nav(l)) for (const p of g.items) all += `### ${p.title} {#${p.slug}}\n\n${demote(doc(l, p.slug).source).replace(/\]\(\/docs\/([\w-]+)\/\)/g, '](#$1)').replace(/\[([^\]]+)\]\(\/[^)]*\)/g, '$1')}\n\n`;
+    all += `## Official OpenOrbis documentation (verbatim)\n\n${official.map((d) => `### ${d.title} (${d.url})\n\n${demote(demote(d.body))}\n`).join('\n')}\n`;
     all += `## ${w.apiPart}\n\n${api.map((h) => headerDoc(h, l, 3)).join('')}`;
     all += `${demote(errors)}\n${demote(sys)}\n${demote(history)}`;
     out(`public/ai/${l === 'fr' ? 'OPENORBIS-COMPLET.fr.md' : 'OPENORBIS-COMPLETE.en.md'}`, all);
@@ -128,6 +132,7 @@ export function aiExports() {
 
   let llms = `# OpenOrbis PS4 Toolchain documentation\n\n> Unofficial documentation of the OpenOrbis PS4 homebrew toolchain (commit ${stats.commit}). Declarations are reverse engineered. Never invent parameters for symbols without a prototype.\n\n## Whole documentation\n\n- [English, one file](/ai/OPENORBIS-COMPLETE.en.md) (large: prefer the per-topic files below)\n- [Français, un seul fichier](/ai/OPENORBIS-COMPLET.fr.md)\n- [Every function as JSON Lines](/ai/calls.jsonl): name, header, NID, library, signature, parameters, sample uses, commits\n\n## Guides\n\n`;
   llms += pages('en').map((p) => `- [${p.title}](/ai/en/docs/${p.slug}.md)`).join('\n');
+  llms += `\n\n## Official OpenOrbis documentation\n\n${official.map((d) => `- [${d.title} (${d.repo})](/ai/official/${d.slug}.md)`).join('\n')}`;
   llms += `\n\n## Headers\n\n${api.map((h) => `- [orbis/${h.file}](/ai/en/api/${h.slug}.md): ${h.functions.length} functions, ${h.functions.filter((f) => f.known).length} with prototype, ${h.types.length} types`).join('\n')}\n\n## Other\n\n- [Error codes](/ai/en/errors.md)\n- [Sysmodule ids](/ai/en/sysmodules.md)\n- [Commit history](/ai/en/history.md)\n`;
   out('public/llms.txt', llms);
 }

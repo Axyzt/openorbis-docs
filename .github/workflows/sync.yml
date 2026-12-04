@@ -39,6 +39,14 @@ jobs:
           tar -xzf "$RUNNER_TEMP"/release/*.tar.gz -C "$RUNNER_TEMP/release"
       - run: npm ci
       - run: npm run sync -- "$RUNNER_TEMP/toolchain" "$RUNNER_TEMP/release/OpenOrbis/PS4Toolchain/lib"
+      - name: Reprendre la documentation d'origine (wiki et outils)
+        run: |
+          mkdir -p "$RUNNER_TEMP/annexes"
+          cd "$RUNNER_TEMP/annexes"
+          git clone --depth 1 https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain.wiki.git wiki
+          for r in create-fself create-gp4 orbis-lib-gen readoelf; do git clone --depth 1 "https://github.com/OpenOrbis/$r"; done
+          cd "$GITHUB_WORKSPACE"
+          node scripts/upstream.mjs "$RUNNER_TEMP/toolchain" "$RUNNER_TEMP/annexes"
       - name: Commiter les données si elles ont changé
         run: |
           git add data

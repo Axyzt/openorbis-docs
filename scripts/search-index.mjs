@@ -21,6 +21,7 @@ export function searchIndex() {
       }
       push();
     }
+    for (const d of json('upstream')) docs.push({ t: d.title, s: d.repo, u: `/official/${d.slug}/`, x: d.body.replace(/^#+\s/gm, '').replace(/[`*|>\[\]]/g, ' ').replace(/\(https?:[^)]*\)|<[^>]+>/g, '').replace(/\s+/g, ' ').trim() });
     fs.writeFileSync(`public/search/${lang}.json`, JSON.stringify(docs));
   }
   const symbols = [...functionIndex()].map(([name, { header, fn }]) => [name, header.slug, fn.known ? 1 : 0, fn.nid, fn.libs[0] || '']);

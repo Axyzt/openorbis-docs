@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 export default function HeaderList({ lang, t, headers }) {
   const [q, setQ] = useState('');
-  const rows = headers.filter((h) => h.file.toLowerCase().includes(q.toLowerCase())).sort((a, b) => a.file.localeCompare(b.file));
+  const rows = headers.filter((h) => h.file.toLowerCase().includes(q.toLowerCase())).sort((a, b) => (b.total > 0) - (a.total > 0) || a.file.localeCompare(b.file));
   return (
     <>
       <input className="filter" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.filterHeaders} aria-label={t.filterHeaders} />

@@ -1,6 +1,5 @@
-import { studioText } from '@/lib/studio-i18n';
 import Link from 'next/link';
-import { Blocks, Braces, Download, FolderPlus, Link2, Play } from 'lucide-react';
+import { BookOpen, Braces, Download, Link2, Play } from 'lucide-react';
 import Lookup from '@/components/Lookup';
 import { CommitList } from '@/components/Commits';
 import { ui } from '@/lib/i18n';
@@ -22,38 +21,39 @@ export default async function Home({ params }) {
   const t = ui(lang);
   const stats = json('stats');
   const commits = json('commits');
-  const sx = studioText(lang);
   const page = (slug) => nav(lang).flatMap((g) => g.items).find((p) => p.slug === slug).title;
   const entries = [
     ['docs/installation', Download, page('installation')],
     ['docs/first-project', Play, page('first-project')],
-    ['studio', Blocks, sx.page, sx.lead],
-    ['new', FolderPlus, t.projPage, t.projLead],
-    ['libs', Link2, t.libsPage, t.libsPaste],
+    ['official', BookOpen, t.official, t.officialLead],
     ['api', Braces, t.api, `${stats.functions.toLocaleString(lang)} · ${stats.headers} headers`],
+    ['libs', Link2, t.libsPage, t.libsPaste],
   ];
   return (
     <div className="page home">
       <h1>{t.homeTitle}</h1>
       <p className="lead">{t.homeLead}</p>
-      <Lookup lang={lang} t={t} count={4} />
+      <div className="split">
+        <div>
+          <Lookup lang={lang} t={t} count={7} />
+          <h2>{t.homeBuild}</h2>
+          <figure className="code">
+            <figcaption><span>bash</span><button type="button" data-copy>{t.copy}</button></figcaption>
+            <pre><code className="hljs" dangerouslySetInnerHTML={{ __html: highlight(BUILD, 'bash') }} /></pre>
+          </figure>
 
-      <ul className="entries">
-        {entries.map(([href, Icon, label, note]) => (
-          <li key={href}>
-            <Link href={`/${lang}/${href}/`} prefetch={false}>
-              <Icon aria-hidden="true" />
-              <span><b>{label}</b>{note && <small>{note}</small>}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      <h2>{t.homeBuild}</h2>
-      <figure className="code">
-        <figcaption><span>bash</span><button type="button" data-copy>{t.copy}</button></figcaption>
-        <pre><code className="hljs" dangerouslySetInnerHTML={{ __html: highlight(BUILD, 'bash') }} /></pre>
-      </figure>
+        </div>
+          <ul className="entries">
+            {entries.map(([href, Icon, label, note]) => (
+              <li key={href}>
+                <Link href={`/${lang}/${href}/`} prefetch={false}>
+                  <Icon aria-hidden="true" />
+                  <span><b>{label}</b>{note && <small>{note}</small>}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+      </div>
 
       <div className="contents">
         {nav(lang).map((g) => (
