@@ -1,0 +1,504 @@
+# Format : @fonction, puis « fr: » / « en: » (description), « p nom | fr | en » (un par paramètre, dans l'ordre), « r fr | en » (retour).
+@sceAudioOutInit
+fr: Initialise la sortie audio. À appeler avant tout sceAudioOutOpen.
+en: Initialises audio output. Call it before any sceAudioOutOpen.
+r 0 en cas de succès. | 0 on success.
+@sceAudioOutOpen
+fr: Ouvre un port de sortie audio pour un utilisateur.
+en: Opens an audio output port for a user.
+p userId | Utilisateur ; les exemples passent ORBIS_USER_SERVICE_USER_ID_SYSTEM (0xFF). | User; samples pass ORBIS_USER_SERVICE_USER_ID_SYSTEM (0xFF).
+p type | Port, ORBIS_AUDIO_OUT_PORT_TYPE_MAIN. | Port, ORBIS_AUDIO_OUT_PORT_TYPE_MAIN.
+p index | 0 dans les exemples. | 0 in the samples.
+p length | Échantillons par canal et par bloc (256). | Samples per channel per block (256).
+p sample_rate | Fréquence en Hz (48000). | Rate in Hz (48000).
+p param_type | Format, ORBIS_AUDIO_OUT_PARAM_FORMAT_*. | Format, ORBIS_AUDIO_OUT_PARAM_FORMAT_*.
+r Handle strictement positif en cas de succès. | Positive handle on success.
+@sceAudioOutOutput
+fr: Envoie un bloc d'échantillons. Avec un pointeur NULL, attend la fin du bloc précédent.
+en: Queues one block of samples. With a NULL pointer, waits for the previous block to finish.
+p handle | Handle du port. | Port handle.
+p data | Bloc de `length` échantillons par canal, ou NULL. | Block of `length` samples per channel, or NULL.
+r Négatif en cas d'erreur. | Negative on error.
+@sceAudioOutClose
+fr: Ferme un port audio et libère ses ressources.
+en: Closes an audio port and releases its resources.
+p handle | Handle du port. | Port handle.
+@sceAudioOutSetVolume
+fr: Règle le volume d'un port. Les valeurs attendues ne sont pas documentées dans le header.
+en: Sets a port's volume. The header does not document the expected values.
+p handle | Handle du port. | Port handle.
+p flags | Sélection des canaux (non documentée). | Channel selection (undocumented).
+p volumes | Tableau de volumes. | Volume array.
+@sceCommonDialogInitialize
+fr: Initialise l'infrastructure des dialogues système. Requis avant les boîtes de message.
+en: Initialises the system dialog framework. Required before message dialogs.
+r Négatif en cas d'erreur. | Negative on error.
+@sceMsgDialogInitialize
+fr: Initialise la boîte de message. Chargez d'abord ORBIS_SYSMODULE_MESSAGE_DIALOG.
+en: Initialises the message dialog. Load ORBIS_SYSMODULE_MESSAGE_DIALOG first.
+@sceMsgDialogOpen
+fr: Affiche la boîte de dialogue décrite par `param`.
+en: Shows the dialog described by `param`.
+p param | Structure initialisée, avec taille et nombre magique. | Initialised structure, with size and magic number.
+r Négatif en cas d'erreur. | Negative on error.
+@sceMsgDialogUpdateStatus
+fr: Met à jour et retourne l'état du dialogue. À appeler en boucle jusqu'à FINISHED.
+en: Updates and returns the dialog state. Poll until FINISHED.
+r Valeur OrbisCommonDialogStatus. | An OrbisCommonDialogStatus value.
+@sceMsgDialogGetStatus
+fr: Retourne l'état courant sans le faire progresser.
+en: Returns the current state without advancing it.
+r Valeur OrbisCommonDialogStatus. | An OrbisCommonDialogStatus value.
+@sceMsgDialogGetResult
+fr: Récupère le résultat après fermeture, dont le bouton choisi.
+en: Gets the result after closing, including the chosen button.
+p result | Sortie ; mettre à zéro avant l'appel. | Output; zero it before the call.
+@sceMsgDialogClose
+fr: Ferme la boîte de dialogue.
+en: Closes the dialog.
+@sceMsgDialogTerminate
+fr: Libère la boîte de message.
+en: Terminates the message dialog.
+@sceMsgDialogProgressBarSetValue
+fr: Fixe la barre de progression sans animation (mode PROGRESS_BAR).
+en: Sets the progress bar without animation (PROGRESS_BAR mode).
+p target | Barre visée. | Target bar.
+p rate | Avancement. | Progress value.
+@sceNetInit
+fr: Initialise la bibliothèque réseau Sony. Inutile pour les sockets BSD de musl dans l'exemple networking.
+en: Initialises Sony's network library. The networking sample uses musl BSD sockets without it.
+@sceNetPoolCreate
+fr: Crée un pool mémoire réseau, utilisé par SSL et HTTP.
+en: Creates a network memory pool, used by SSL and HTTP.
+p name | Nom du pool. | Pool name.
+p size | Taille en octets (4 Kio dans l'exemple). | Size in bytes (4 KiB in the sample).
+p flags | 0. | 0.
+r Identifiant du pool, négatif en cas d'erreur. | Pool id, negative on error.
+@sceNetPoolDestroy
+fr: Détruit un pool réseau.
+en: Destroys a network pool.
+p memId | Identifiant du pool. | Pool id.
+@sceSslInit
+fr: Initialise SSL avec un pool de la taille indiquée.
+en: Initialises SSL with a pool of the given size.
+p poolSize | Taille du pool en octets. | Pool size in bytes.
+r Identifiant de contexte SSL, négatif en cas d'erreur. | SSL context id, negative on error.
+@sceSslTerm
+fr: Libère un contexte SSL. Prototype non reconstitué dans le header.
+en: Terminates an SSL context. Prototype not reconstructed in the header.
+@sceHttpInit
+fr: Initialise HTTP au-dessus d'un pool réseau et d'un contexte SSL.
+en: Initialises HTTP on top of a network pool and an SSL context.
+p memId | Retour de sceNetPoolCreate. | Result of sceNetPoolCreate.
+p sslId | Retour de sceSslInit. | Result of sceSslInit.
+p poolSize | Taille du pool HTTP. | HTTP pool size.
+r Contexte HTTP, négatif en cas d'erreur. | HTTP context, negative on error.
+@sceHttpTerm
+fr: Libère le contexte HTTP.
+en: Terminates the HTTP context.
+p httpCtxId | Contexte HTTP. | HTTP context.
+@sceHttpCreateTemplate
+fr: Crée un modèle de connexion (agent, version, proxy).
+en: Creates a connection template (user agent, version, proxy).
+p httpCtxId | Contexte HTTP. | HTTP context.
+p userAgent | Chaîne User-Agent. | User-Agent string.
+p httpVer | ORBIS_HTTP_VERSION_1_1. | ORBIS_HTTP_VERSION_1_1.
+p proxy | 1 dans l'exemple (configuration automatique). | 1 in the sample (automatic configuration).
+r Identifiant du modèle, négatif en cas d'erreur. | Template id, negative on error.
+@sceHttpDeleteTemplate
+fr: Supprime un modèle.
+en: Deletes a template.
+p templateId | Modèle. | Template.
+@sceHttpCreateConnectionWithURL
+fr: Crée une connexion à partir d'une URL.
+en: Creates a connection from a URL.
+p templateId | Modèle. | Template.
+p url | URL complète. | Full URL.
+p isKeepalive | Conserver la connexion. | Keep the connection alive.
+r Identifiant de connexion, négatif en cas d'erreur. | Connection id, negative on error.
+@sceHttpDeleteConnection
+fr: Supprime une connexion.
+en: Deletes a connection.
+p connId | Connexion. | Connection.
+@sceHttpCreateRequestWithURL
+fr: Prépare une requête sur une connexion.
+en: Prepares a request on a connection.
+p connectionId | Connexion. | Connection.
+p method | Méthode, par exemple ORBIS_METHOD_GET. | Method, e.g. ORBIS_METHOD_GET.
+p url | URL complète. | Full URL.
+p contentLength | Taille du corps envoyé (0 pour GET). | Request body size (0 for GET).
+r Identifiant de requête, négatif en cas d'erreur. | Request id, negative on error.
+@sceHttpDeleteRequest
+fr: Supprime une requête.
+en: Deletes a request.
+p reqId | Requête. | Request.
+@sceHttpSendRequest
+fr: Envoie la requête, avec un corps facultatif.
+en: Sends the request, with an optional body.
+p reqId | Requête. | Request.
+p postData | Corps, ou NULL. | Body, or NULL.
+p size | Taille du corps. | Body size.
+r Négatif en cas d'erreur. | Negative on error.
+@sceHttpGetStatusCode
+fr: Lit le code de statut HTTP.
+en: Reads the HTTP status code.
+p reqId | Requête. | Request.
+p statusCode | Sortie (200, 404…). | Output (200, 404…).
+@sceHttpGetResponseContentLength
+fr: Lit la taille annoncée de la réponse.
+en: Reads the announced response length.
+p reqId | Requête. | Request.
+p result | Sortie ; ORBIS_HTTP_CONTENTLEN_EXIST si la taille est connue. | Output; ORBIS_HTTP_CONTENTLEN_EXIST when known.
+p contentLength | Sortie : taille. | Output: length.
+@sceHttpReadData
+fr: Lit le corps de la réponse par morceaux.
+en: Reads the response body in chunks.
+p reqId | Requête. | Request.
+p data | Tampon. | Buffer.
+p size | Taille du tampon. | Buffer size.
+r Octets lus ; 0 à la fin ; négatif en cas d'erreur. | Bytes read; 0 at end; negative on error.
+@sceHttpsSetSslCallback
+fr: Installe un callback de vérification des certificats. Celui de l'exemple accepte tout : à ne pas reproduire.
+en: Installs a certificate verification callback. The sample's one accepts everything: do not copy it.
+p id | Modèle ou requête. | Template or request.
+p cbfunc | Callback. | Callback.
+p userArg | Donnée transmise au callback. | Data passed to the callback.
+@sceKernelAllocateDirectMemory
+fr: Réserve de la mémoire directe (physique), à mapper ensuite.
+en: Reserves direct (physical) memory, to be mapped afterwards.
+p searchStart | Début de la zone de recherche. | Search range start.
+p searchEnd | Fin, souvent sceKernelGetDirectMemorySize(). | End, usually sceKernelGetDirectMemorySize().
+p length | Taille demandée. | Requested size.
+p alignment | Alignement (0x200000 dans Scene2D). | Alignment (0x200000 in Scene2D).
+p memoryType | Type de mémoire ; Scene2D passe 3 (ORBIS_KERNEL_WC_GARLIC). | Memory type; Scene2D passes 3 (ORBIS_KERNEL_WC_GARLIC).
+p physicalAddr | Sortie : adresse physique. | Output: physical address.
+r 0 en cas de succès. | 0 on success.
+@sceKernelMapDirectMemory
+fr: Mappe une mémoire directe dans l'espace virtuel.
+en: Maps direct memory into virtual address space.
+p addr | Entrée/sortie : adresse virtuelle. | In/out: virtual address.
+p length | Taille. | Size.
+p protections | Bits ORBIS_KERNEL_PROT_* ; 0x33 = lecture et écriture CPU et GPU. | ORBIS_KERNEL_PROT_* bits; 0x33 = CPU and GPU read and write.
+p flags | 0 dans l'exemple. | 0 in the sample.
+p physicalAddr | Adresse issue de l'allocation. | Address from the allocation.
+p alignment | Alignement. | Alignment.
+r 0 en cas de succès. | 0 on success.
+@sceKernelReleaseDirectMemory
+fr: Libère de la mémoire directe.
+en: Releases direct memory.
+p physicalAddr | Adresse physique. | Physical address.
+p length | Taille. | Size.
+@sceKernelGetDirectMemorySize
+fr: Retourne la taille de la mémoire directe.
+en: Returns the direct memory size.
+r Taille en octets. | Size in bytes.
+@sceKernelCreateEqueue
+fr: Crée une file d'événements nommée.
+en: Creates a named event queue.
+p eq | Sortie : file. | Output: queue.
+p name | Nom. | Name.
+r 0 en cas de succès. | 0 on success.
+@sceKernelWaitEqueue
+fr: Attend des événements sur une file.
+en: Waits for events on a queue.
+p eq | File. | Queue.
+p events | Sortie : événements. | Output: events.
+p num | Nombre maximal. | Maximum count.
+p out | Sortie : nombre reçu. | Output: received count.
+p timeout | Délai en microsecondes ; NULL pour attendre sans limite. | Timeout in microseconds; NULL waits forever.
+r 0 en cas de succès. | 0 on success.
+@sceKernelUsleep
+fr: Suspend le thread courant.
+en: Suspends the calling thread.
+p microseconds | Durée en microsecondes. | Duration in microseconds.
+@sceKernelLoadStartModule
+fr: Charge un module .prx/.sprx et exécute son module_start.
+en: Loads a .prx/.sprx module and runs its module_start.
+p path | Chemin, par exemple /app0/sce_module/lib.prx. | Path, e.g. /app0/sce_module/lib.prx.
+p argc | Taille des arguments (0). | Argument size (0).
+p argv | Arguments (NULL). | Arguments (NULL).
+p flags | 0. | 0.
+p option | 0 / NULL. | 0 / NULL.
+p result | Code retourné par module_start, facultatif. | Value returned by module_start, optional.
+r Handle du module. Le header le déclare non signé : stockez-le dans un int pour tester les erreurs négatives. | Module handle. Declared unsigned in the header: store it in an int to test negative errors.
+@sceKernelStopUnloadModule
+fr: Arrête et décharge un module chargé.
+en: Stops and unloads a loaded module.
+p handle | Handle du module. | Module handle.
+p argc | 0. | 0.
+p argv | NULL. | NULL.
+p flags | 0. | 0.
+p option | NULL. | NULL.
+p result | Sortie : retour de module_stop. | Output: module_stop result.
+@sceKernelDlsym
+fr: Résout l'adresse d'un symbole exporté par un module.
+en: Resolves the address of a symbol exported by a module.
+p handle | Handle du module. | Module handle.
+p symbol | Nom exact (mangled en C++). | Exact name (mangled for C++).
+p address | Sortie : adresse. | Output: address.
+r 0 en cas de succès. | 0 on success.
+@sceKernelSendNotificationRequest
+fr: Affiche une notification système. Pratique pour déboguer.
+en: Shows a system notification. Handy for debugging.
+p device | 0. | 0.
+p request | Structure remplie. | Filled structure.
+p size | sizeof(OrbisNotificationRequest). | sizeof(OrbisNotificationRequest).
+p blocking | 0. | 0.
+@sceKernelGetFsSandboxRandomWord
+fr: Retourne le nom aléatoire du bac à sable, utilisé pour construire le chemin des bibliothèques système.
+en: Returns the sandbox's random word, used to build system library paths.
+r Chaîne C. | C string.
+@sceKernelDebugOutText
+fr: Écrit un texte sur la sortie de débogage du noyau.
+en: Writes text to the kernel debug output.
+p dbg_channel | Canal. | Channel.
+p text | Chaîne de format. | Format string.
+p ... | Arguments du format. | Format arguments.
+@scePthreadCreate
+fr: Crée un thread via l'API Sony. En C++, std::thread est aussi disponible.
+en: Creates a thread through Sony's API. std::thread is also available in C++.
+p thread | Sortie : handle. | Output: handle.
+p attr | Attributs ou NULL. | Attributes or NULL.
+p entry | Fonction d'entrée. | Entry function.
+p arg | Argument transmis. | Argument passed.
+p name | Nom du thread. | Thread name.
+r 0 en cas de succès. | 0 on success.
+@scePthreadJoin
+fr: Attend la fin d'un thread.
+en: Waits for a thread to finish.
+p thread | Thread. | Thread.
+p value | Sortie : valeur de retour. | Output: return value.
+@sceKeyboardInit
+fr: Initialise le clavier. Chargez d'abord ORBIS_SYSMODULE_KEYBOARD.
+en: Initialises the keyboard library. Load ORBIS_SYSMODULE_KEYBOARD first.
+r 0 en cas de succès. | 0 on success.
+@sceKeyboardOpen
+fr: Ouvre le clavier d'un utilisateur.
+en: Opens a user's keyboard.
+p userID | Utilisateur. | User.
+p type | 0. | 0.
+p index | 0. | 0.
+p param | NULL. | NULL.
+r Handle, négatif en cas d'erreur. | Handle, negative on error.
+@sceKeyboardReadState
+fr: Lit les touches et modificateurs enfoncés.
+en: Reads pressed keys and modifiers.
+p handle | Handle. | Handle.
+p data | Sortie : état. | Output: state.
+@sceKeyboardGetKey2Char
+fr: Convertit un code de touche en caractère selon verrous et modificateurs.
+en: Converts a key code to a character given locks and modifiers.
+p handle | Handle. | Handle.
+p unknown | false dans l'exemple. | false in the sample.
+p locks | Verrous actifs. | Active locks.
+p mods | Modificateurs. | Modifiers.
+p keycode | Code. | Key code.
+p data | Sortie. | Output.
+r Négatif en cas d'erreur. | Negative on error.
+@scePadInit
+fr: Initialise la bibliothèque manette. À appeler avant les autres fonctions scePad.
+en: Initialises the pad library. Call before other scePad functions.
+r 0 en cas de succès. | 0 on success.
+@scePadOpen
+fr: Ouvre la manette d'un utilisateur.
+en: Opens a user's controller.
+p userID | Obtenu avec sceUserServiceGetInitialUser. | From sceUserServiceGetInitialUser.
+p type | ORBIS_PAD_PORT_TYPE_STANDARD (0). | ORBIS_PAD_PORT_TYPE_STANDARD (0).
+p index | 0. | 0.
+p param | NULL. | NULL.
+r Handle, négatif en cas d'erreur. | Handle, negative on error.
+@scePadClose
+fr: Ferme un handle manette.
+en: Closes a pad handle.
+p handle | Handle. | Handle.
+@scePadReadState
+fr: Lit l'état courant de la manette.
+en: Reads the controller's current state.
+p handle | Handle. | Handle.
+p data | Sortie : OrbisPadData. | Output: OrbisPadData.
+r 0 en cas de succès. | 0 on success.
+@scePadRead
+fr: Lit jusqu'à `count` états mis en tampon.
+en: Reads up to `count` buffered states.
+p handle | Handle. | Handle.
+p data | Tableau de sortie. | Output array.
+p count | Taille du tableau, au plus 0x40. | Array size, at most 0x40.
+@scePadSetLightBar
+fr: Change la couleur de la barre lumineuse.
+en: Sets the light bar colour.
+p handle | Handle. | Handle.
+p color | r, g, b, a. | r, g, b, a.
+@scePadResetLightBar
+fr: Rétablit la couleur par défaut.
+en: Restores the default colour.
+p handle | Handle. | Handle.
+@scePadSetVibration
+fr: Pilote les deux moteurs de vibration.
+en: Drives the two rumble motors.
+p handle | Handle. | Handle.
+p param | lgMotor et smMotor, de 0 à 255. | lgMotor and smMotor, 0 to 255.
+@scePadResetOrientation
+fr: Remet à zéro l'orientation du gyroscope.
+en: Resets gyroscope orientation.
+p handle | Handle. | Handle.
+@scePadGetControllerInformation
+fr: Donne les informations matérielles (pavé tactile, zones mortes, connexion).
+en: Returns hardware information (touchpad, dead zones, connection).
+p handle | Handle. | Handle.
+p info | Sortie. | Output.
+@scePadGetHandle
+fr: Récupère le handle d'une manette.
+en: Gets a controller handle.
+p userID | Utilisateur. | User.
+p type | Type. | Type.
+p index | Index. | Index.
+@sceUserServiceInitialize
+fr: Initialise le service utilisateur.
+en: Initialises the user service.
+p params | OrbisUserServiceInitializeParams (priorité) ou NULL. | OrbisUserServiceInitializeParams (priority) or NULL.
+r 0 en cas de succès ; l'exemple trophies tolère 0x80960003. | 0 on success; the trophies sample tolerates 0x80960003.
+@sceUserServiceTerminate
+fr: Libère le service utilisateur.
+en: Terminates the user service.
+@sceUserServiceGetInitialUser
+fr: Donne l'identifiant de l'utilisateur principal.
+en: Gets the primary user's id.
+p userId | Sortie. | Output.
+r 0 en cas de succès. | 0 on success.
+@sceUserServiceGetUserName
+fr: Donne le nom d'un utilisateur.
+en: Gets a user's name.
+p userId | Utilisateur. | User.
+p name | Tampon de sortie. | Output buffer.
+p size | Taille du tampon. | Buffer size.
+r Négatif en cas d'erreur. | Negative on error.
+@sceUserServiceGetLoginUserIdList
+fr: Liste les utilisateurs connectés (jusqu'à 4).
+en: Lists logged-in users (up to 4).
+p list | Sortie. | Output.
+@sceSysmoduleLoadModule
+fr: Charge un module système public.
+en: Loads a public system module.
+p moduleId | Valeur ORBIS_SYSMODULE_*. | An ORBIS_SYSMODULE_* value.
+r 0 en cas de succès. | 0 on success.
+@sceSysmoduleLoadModuleInternal
+fr: Charge un module système interne (réseau, HTTP, SSL…).
+en: Loads an internal system module (net, HTTP, SSL…).
+p moduleId | Valeur ORBIS_SYSMODULE_INTERNAL_*. | An ORBIS_SYSMODULE_INTERNAL_* value.
+r Négatif (lu en entier signé) en cas d'erreur. | Negative (read as signed) on error.
+@sceSysmoduleUnloadModule
+fr: Décharge un module.
+en: Unloads a module.
+p moduleId | Module. | Module.
+@sceSysmoduleIsLoaded
+fr: Indique si un module est chargé.
+en: Tells whether a module is loaded.
+p moduleId | Module. | Module.
+r 0 s'il est chargé. | 0 when loaded.
+@sceSystemServiceHideSplashScreen
+fr: Masque l'écran de démarrage de l'application.
+en: Hides the application's splash screen.
+r 0 en cas de succès. | 0 on success.
+@sceSystemServiceLoadExec
+fr: Remplace le programme courant par un autre exécutable.
+en: Replaces the current program with another executable.
+p path | Chemin. | Path.
+p args | Arguments, terminés par NULL. | NULL-terminated arguments.
+@sceNpTrophyCreateContext
+fr: Crée le contexte trophées d'un utilisateur.
+en: Creates a user's trophy context.
+p context | Sortie. | Output.
+p user | Utilisateur. | User.
+p unk | 0. | 0.
+p unk2 | 0. | 0.
+r Négatif en cas d'erreur. | Negative on error.
+@sceNpTrophyCreateHandle
+fr: Crée un handle de requête trophées.
+en: Creates a trophy request handle.
+p handle | Sortie. | Output.
+@sceNpTrophyRegisterContext
+fr: Enregistre le contexte. D'après l'exemple, un échec déconnecte l'utilisateur.
+en: Registers the context. Per the sample, failure logs the user out.
+p context | Contexte. | Context.
+p handle | Handle. | Handle.
+p unk | 0. | 0.
+@sceNpTrophyUnlockTrophy
+fr: Débloque un trophée.
+en: Unlocks a trophy.
+p context | Contexte. | Context.
+p handle | Handle. | Handle.
+p trophyId | Numéro du trophée. | Trophy number.
+p platinumId | Sortie : identifiant du platine. | Output: platinum id.
+@sceVideoOutOpen
+fr: Ouvre la sortie vidéo.
+en: Opens video output.
+p userId | ORBIS_VIDEO_USER_MAIN (0xFF). | ORBIS_VIDEO_USER_MAIN (0xFF).
+p busType | ORBIS_VIDEO_OUT_BUS_MAIN (0). | ORBIS_VIDEO_OUT_BUS_MAIN (0).
+p index | 0. | 0.
+p param | NULL / 0. | NULL / 0.
+r Handle, négatif en cas d'erreur. | Handle, negative on error.
+@sceVideoOutClose
+fr: Ferme la sortie vidéo.
+en: Closes video output.
+p handle | Handle. | Handle.
+@sceVideoOutSetBufferAttribute
+fr: Remplit la structure décrivant les framebuffers.
+en: Fills the structure describing framebuffers.
+p attribute | Sortie. | Output.
+p pixelFormat | Format de pixel. | Pixel format.
+p tilingMode | 1 dans Scene2D (linéaire). | 1 in Scene2D (linear).
+p aspectRatio | 0. | 0.
+p width | Largeur. | Width.
+p height | Hauteur. | Height.
+p pitch | Pixels par ligne. | Pixels per line.
+@sceVideoOutRegisterBuffers
+fr: Enregistre les framebuffers auprès de la sortie vidéo.
+en: Registers framebuffers with video output.
+p handle | Handle. | Handle.
+p startIndex | Premier index. | First index.
+p addresses | Tableau d'adresses. | Array of addresses.
+p count | Nombre. | Count.
+p attribute | Description. | Description.
+r 0 en cas de succès dans l'exemple. | The sample treats 0 as success.
+@sceVideoOutUnregisterBuffers
+fr: Retire des framebuffers.
+en: Unregisters framebuffers.
+p handle | Handle. | Handle.
+p index | Index. | Index.
+@sceVideoOutSetFlipRate
+fr: Règle la cadence des flips (0 : chaque rafraîchissement).
+en: Sets the flip rate (0: every refresh).
+p handle | Handle. | Handle.
+p flipRate | Cadence. | Rate.
+@sceVideoOutAddFlipEvent
+fr: Fait signaler les flips dans une file d'événements.
+en: Makes flips signal an event queue.
+p eq | File. | Queue.
+p handle | Handle vidéo. | Video handle.
+p userData | Donnée utilisateur. | User data.
+@sceVideoOutSubmitFlip
+fr: Demande l'affichage d'un framebuffer.
+en: Requests display of a framebuffer.
+p handle | Handle. | Handle.
+p bufferIndex | Tampon à afficher. | Buffer to show.
+p flipMode | ORBIS_VIDEO_OUT_FLIP_VSYNC. | ORBIS_VIDEO_OUT_FLIP_VSYNC.
+p flipArg | Valeur relue dans l'état du flip (numéro d'image). | Value read back in flip status (frame number).
+@sceVideoOutGetFlipStatus
+fr: Lit l'état des flips, dont flipArg du dernier affiché.
+en: Reads flip status, including the last shown flipArg.
+p handle | Handle. | Handle.
+p status | Sortie. | Output.
+@sceVideoOutIsFlipPending
+fr: Indique si des flips sont en attente.
+en: Tells whether flips are pending.
+p handle | Handle. | Handle.
+@sceVideoOutGetResolutionStatus
+fr: Lit la résolution et la fréquence actives.
+en: Reads the active resolution and refresh rate.
+p handle | Handle. | Handle.
+p status | Sortie. | Output.
+@scePigletSetConfigurationVSH
+fr: Configure Piglet avant d'initialiser EGL.
+en: Configures Piglet before initialising EGL.
+p config | Configuration (mémoire, tailles). | Configuration (memory, sizes).
+r false en cas d'échec. | false on failure.

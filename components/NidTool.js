@@ -9,7 +9,7 @@ async function nid(name) {
   return btoa(String.fromCharCode(...hash)).slice(0, -1).replace(/\//g, '-');
 }
 
-export default function NidTool() {
+export default function NidTool({ t }) {
   const [input, setInput] = useState('sceKernelUsleep\nprintf\nscePadOpen');
   const [rows, setRows] = useState([]);
   const [error, setError] = useState('');
@@ -18,20 +18,19 @@ export default function NidTool() {
     let live = true;
     const names = input.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 200);
     if (!globalThis.crypto?.subtle) {
-      setError('Le calcul exige HTTPS ou localhost : ouvre le site par l’une de ces deux voies.');
+      setError(t.nidSecure);
       return undefined;
     }
     Promise.all(names.map(async (n) => [n, await nid(n)])).then((r) => live && setRows(r));
     return () => { live = false; };
-  }, [input]);
+  }, [input, t]);
 
   return (
     <>
-      <label htmlFor="syms">Noms de symboles, un par ligne (200 au plus)</label>
-      <textarea id="syms" rows={6} value={input} onChange={(e) => setInput(e.target.value)} spellCheck="false" />
+      <textarea aria-label={t.symbol} rows={6} value={input} onChange={(e) => setInput(e.target.value)} spellCheck="false" />
       {error && <p>{error}</p>}
       <div className="table"><table>
-        <thead><tr><th>Symbole</th><th>NID</th></tr></thead>
+        <thead><tr><th>{t.symbol}</th><th>NID</th></tr></thead>
         <tbody>{rows.map(([n, v], i) => <tr key={i}><td><code>{n}</code></td><td><code>{v}</code></td></tr>)}</tbody>
       </table></div>
     </>

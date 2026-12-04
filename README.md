@@ -1,41 +1,47 @@
-# OpenOrbis — documentation du toolchain PS4
+# Documentation OpenOrbis PS4 (v2)
 
-Documentation francophone **non officielle** de [OpenOrbis-PS4-Toolchain](https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain), en Next.js (export statique).
+Site statique Next.js, non officiel : guides, une fiche par appel, historique des commits du toolchain et exports Markdown pour les IA.
 
 ## Lancer
 
-Node.js 20.9 ou plus.
-
 ```bash
-npm ci
-npm run dev        # http://localhost:3000
-npm run build      # génère le site statique dans out/
-npm run preview    # sert out/
+npm install
+npm run dev       # développement, http://localhost:3000
+npm run build     # génère out/ (environ 500 Mo, 29 000 fichiers)
+npm run preview   # sert out/ en local
 ```
 
-`out/` se dépose tel quel sur un hébergeur statique, à la racine d'un domaine (pas dans un sous-dossier).
+## Ce qui est traduit
 
-## Modifier
+| | Français | Anglais | Espagnol | Néerlandais |
+|---|---|---|---|---|
+| Interface | oui | oui | oui | oui |
+| Guides | 42 | 42 | 4 (« Démarrer ») | 4 (« Démarrer ») |
+| Fiches d'appels rédigées | oui | oui | en anglais | en anglais |
 
-| Quoi | Où |
-|---|---|
-| Texte des pages | `content/*.md` (`> [!WARN]` et `> [!NOTE]` font les encadrés) |
-| Menu, titres, ordre | `lib/nav.js` |
-| Thème | variables en haut de `app/globals.css` |
-| Référence API, erreurs, sysmodules, changelog | générés dans `data/` |
-
-Après ajout d'une page ou modification pendant `npm run dev`, relancer la commande pour mettre à jour l'index de recherche.
+Les guides non traduits s'affichent en anglais avec un avertissement.
 
 ## Mettre à jour depuis le toolchain
 
+Il faut un clone **complet** (pas `--depth`) et, pour savoir quelle bibliothèque exporte chaque symbole, le dossier `lib/` d'une release :
+
 ```bash
-git clone https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain ../oo
-npm run sync -- ../oo
+npm run sync -- ../OpenOrbis-PS4-Toolchain $OO_PS4_TOOLCHAIN/lib
 ```
 
-Le sync met à jour `data/` seulement. Les pages de `content/` sont écrites à la main.
-L'extraction des headers repose sur une analyse textuelle, pas sur un vrai parseur C : en cas de doute, le header fait foi.
+`nm` doit être installé.
 
-## Licence
+## Modifier
 
-GPL-3.0, comme le toolchain dont proviennent les extraits de code et les déclarations.
+- `content/<langue>/*.md` : les guides.
+- `content/calls.txt` : les fiches d'appels rédigées à la main.
+- `lib/nav.js`, `lib/i18n.js` : sommaire et textes d'interface.
+
+## Limites
+
+- Les prototypes viennent des headers du toolchain : seuls 646 symboles sur 14 511 en ont un.
+- Les descriptions rédigées ne couvrent qu'une partie des appels (surtout ceux des exemples).
+- Le code des guides n'a pas été testé sur console.
+- Les diffs longs sont tronqués.
+
+Licence : GPLv3, comme le toolchain.

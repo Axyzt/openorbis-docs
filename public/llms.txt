@@ -1,0 +1,252 @@
+# OpenOrbis PS4 Toolchain documentation
+
+> Unofficial documentation of the OpenOrbis PS4 homebrew toolchain (commit 0a1aaf9). Declarations are reverse engineered. Never invent parameters for symbols without a prototype.
+
+## Whole documentation
+
+- [English, one file](/ai/OPENORBIS-COMPLETE.en.md) (large: prefer the per-topic files below)
+- [Français, un seul fichier](/ai/OPENORBIS-COMPLET.fr.md)
+- [Every function as JSON Lines](/ai/calls.jsonl): name, header, NID, library, signature, parameters, sample uses, commits
+
+## Guides
+
+- [Introduction](/ai/en/docs/introduction.md)
+- [Installation](/ai/en/docs/installation.md)
+- [First project](/ai/en/docs/first-project.md)
+- [Layout and dependencies](/ai/en/docs/layout.md)
+- [Build pipeline](/ai/en/docs/pipeline.md)
+- [The Makefile](/ai/en/docs/makefile.md)
+- [Windows and Visual Studio](/ai/en/docs/windows.md)
+- [Docker and CI](/ai/en/docs/docker.md)
+- [link.x](/ai/en/docs/linker-script.md)
+- [Create a package](/ai/en/docs/packaging.md)
+- [libc, libc++ and logs](/ai/en/docs/libc-cpp.md)
+- [Exceptions and threads](/ai/en/docs/exceptions-threads.md)
+- [2D video](/ai/en/docs/video-2d.md)
+- [Text and images](/ai/en/docs/text-images.md)
+- [Controller](/ai/en/docs/controller.md)
+- [USB keyboard](/ai/en/docs/keyboard.md)
+- [Audio](/ai/en/docs/audio.md)
+- [Users and dialogs](/ai/en/docs/users-dialogs.md)
+- [Network](/ai/en/docs/network.md)
+- [Trophies](/ai/en/docs/trophies.md)
+- [System modules](/ai/en/docs/modules.md)
+- [PRX libraries](/ai/en/docs/prx-libraries.md)
+- [OpenGL ES (Piglet)](/ai/en/docs/opengl-piglet.md)
+- [SDL2](/ai/en/docs/sdl2.md)
+- [All samples](/ai/en/docs/samples.md)
+- [libkernel](/ai/en/docs/lib-libkernel.md)
+- [Pad](/ai/en/docs/lib-pad.md)
+- [VideoOut](/ai/en/docs/lib-videoout.md)
+- [UserService](/ai/en/docs/lib-userservice.md)
+- [create-fself](/ai/en/docs/create-fself.md)
+- [create-gp4](/ai/en/docs/create-gp4.md)
+- [readoelf](/ai/en/docs/readoelf.md)
+- [Python scripts](/ai/en/docs/scripts.md)
+- [orbis-lib-gen](/ai/en/docs/orbis-lib-gen.md)
+- [Building the toolchain](/ai/en/docs/build-toolchain.md)
+- [OELF format](/ai/en/docs/oelf-format.md)
+- [Dynamic linking and NIDs](/ai/en/docs/dynlib-nid.md)
+- [Troubleshooting](/ai/en/docs/troubleshooting.md)
+- [Repository pitfalls](/ai/en/docs/pitfalls.md)
+- [MiraLib](/ai/en/docs/miralib.md)
+- [Contributing](/ai/en/docs/contributing.md)
+- [Credits and licence](/ai/en/docs/credits.md)
+
+## Headers
+
+- [orbis/AbstractFacebook.h](/ai/en/api/AbstractFacebook.md): 76 functions, 0 with prototype, 0 types
+- [orbis/AbstractLocal.h](/ai/en/api/AbstractLocal.md): 69 functions, 0 with prototype, 0 types
+- [orbis/AbstractStorage.h](/ai/en/api/AbstractStorage.md): 92 functions, 0 with prototype, 0 types
+- [orbis/AbstractTwitter.h](/ai/en/api/AbstractTwitter.md): 67 functions, 0 with prototype, 0 types
+- [orbis/AbstractYoutube.h](/ai/en/api/AbstractYoutube.md): 73 functions, 0 with prototype, 0 types
+- [orbis/Ajm.h](/ai/en/api/Ajm.md): 22 functions, 0 with prototype, 0 types
+- [orbis/AppContent.h](/ai/en/api/AppContent.md): 19 functions, 0 with prototype, 0 types
+- [orbis/AppInstUtil.h](/ai/en/api/AppInstUtil.md): 51 functions, 19 with prototype, 0 types
+- [orbis/AppMessaging.h](/ai/en/api/AppMessaging.md): 8 functions, 0 with prototype, 0 types
+- [orbis/At9Enc.h](/ai/en/api/At9Enc.md): 5 functions, 0 with prototype, 0 types
+- [orbis/Audio3d.h](/ai/en/api/Audio3d.md): 31 functions, 0 with prototype, 0 types
+- [orbis/AudioIn.h](/ai/en/api/AudioIn.md): 17 functions, 0 with prototype, 0 types
+- [orbis/AudioOut.h](/ai/en/api/AudioOut.md): 65 functions, 11 with prototype, 0 types
+- [orbis/Audiodec.h](/ai/en/api/Audiodec.md): 7 functions, 6 with prototype, 3 types
+- [orbis/AudiodecCpu.h](/ai/en/api/AudiodecCpu.md): 8 functions, 0 with prototype, 0 types
+- [orbis/AudiodecCpuHevag.h](/ai/en/api/AudiodecCpuHevag.md): 1 functions, 0 with prototype, 0 types
+- [orbis/AvPlayer.h](/ai/en/api/AvPlayer.md): 24 functions, 0 with prototype, 0 types
+- [orbis/AvPlayerStreaming.h](/ai/en/api/AvPlayerStreaming.md): 12 functions, 0 with prototype, 0 types
+- [orbis/AvSetting.h](/ai/en/api/AvSetting.md): 18 functions, 0 with prototype, 0 types
+- [orbis/BackupRestoreUtil.h](/ai/en/api/BackupRestoreUtil.md): 12 functions, 0 with prototype, 0 types
+- [orbis/Bgft.h](/ai/en/api/Bgft.md): 32 functions, 31 with prototype, 1 types
+- [orbis/BluetoothHid.h](/ai/en/api/BluetoothHid.md): 1 functions, 0 with prototype, 0 types
+- [orbis/Camera.h](/ai/en/api/Camera.md): 55 functions, 0 with prototype, 0 types
+- [orbis/CommonDialog.h](/ai/en/api/CommonDialog.md): 2 functions, 2 with prototype, 0 types
+- [orbis/CompanionHttpd.h](/ai/en/api/CompanionHttpd.md): 17 functions, 0 with prototype, 0 types
+- [orbis/CompanionUtil.h](/ai/en/api/CompanionUtil.md): 5 functions, 0 with prototype, 0 types
+- [orbis/Composite.h](/ai/en/api/Composite.md): 36 functions, 0 with prototype, 0 types
+- [orbis/ContentDelete.h](/ai/en/api/ContentDelete.md): 4 functions, 0 with prototype, 0 types
+- [orbis/ContentExport.h](/ai/en/api/ContentExport.md): 10 functions, 0 with prototype, 0 types
+- [orbis/ConvertKeycode.h](/ai/en/api/ConvertKeycode.md): 2 functions, 0 with prototype, 0 types
+- [orbis/CoreIPC.h](/ai/en/api/CoreIPC.md): 98 functions, 0 with prototype, 0 types
+- [orbis/DataTransfer.h](/ai/en/api/DataTransfer.md): 47 functions, 0 with prototype, 0 types
+- [orbis/DbgKeyboard.h](/ai/en/api/DbgKeyboard.md): 6 functions, 0 with prototype, 0 types
+- [orbis/DbgPlayGo.h](/ai/en/api/DbgPlayGo.md): 2 functions, 0 with prototype, 0 types
+- [orbis/DbgVideoOut.h](/ai/en/api/DbgVideoOut.md): 3 functions, 0 with prototype, 0 types
+- [orbis/Depth.h](/ai/en/api/Depth.md): 17 functions, 0 with prototype, 0 types
+- [orbis/DeviceService.h](/ai/en/api/DeviceService.md): 5 functions, 0 with prototype, 0 types
+- [orbis/DiscMap.h](/ai/en/api/DiscMap.md): 1 functions, 0 with prototype, 0 types
+- [orbis/EditMp4.h](/ai/en/api/EditMp4.md): 6 functions, 0 with prototype, 0 types
+- [orbis/ErrorDialog.h](/ai/en/api/ErrorDialog.md): 8 functions, 8 with prototype, 0 types
+- [orbis/Fiber.h](/ai/en/api/Fiber.md): 15 functions, 0 with prototype, 0 types
+- [orbis/Fios2.h](/ai/en/api/Fios2.md): 167 functions, 0 with prototype, 0 types
+- [orbis/Font.h](/ai/en/api/Font.md): 121 functions, 0 with prototype, 0 types
+- [orbis/FontFt.h](/ai/en/api/FontFt.md): 2 functions, 0 with prototype, 0 types
+- [orbis/GameCustomDataDialog.h](/ai/en/api/GameCustomDataDialog.md): 9 functions, 0 with prototype, 0 types
+- [orbis/GameLiveStreaming.h](/ai/en/api/GameLiveStreaming.md): 29 functions, 0 with prototype, 0 types
+- [orbis/GnmDriver.h](/ai/en/api/GnmDriver.md): 119 functions, 14 with prototype, 0 types
+- [orbis/HidControl.h](/ai/en/api/HidControl.md): 7 functions, 0 with prototype, 0 types
+- [orbis/Hmd.h](/ai/en/api/Hmd.md): 68 functions, 0 with prototype, 0 types
+- [orbis/HmdSetupDialog.h](/ai/en/api/HmdSetupDialog.md): 7 functions, 0 with prototype, 0 types
+- [orbis/Http.h](/ai/en/api/Http.md): 105 functions, 31 with prototype, 0 types
+- [orbis/ImageUtil.h](/ai/en/api/ImageUtil.md): 123 functions, 0 with prototype, 0 types
+- [orbis/Ime.h](/ai/en/api/Ime.md): 44 functions, 0 with prototype, 0 types
+- [orbis/ImeBackend.h](/ai/en/api/ImeBackend.md): 11 functions, 0 with prototype, 0 types
+- [orbis/ImeDialog.h](/ai/en/api/ImeDialog.md): 14 functions, 4 with prototype, 0 types
+- [orbis/InjectedBundle.h](/ai/en/api/InjectedBundle.md): 1 functions, 0 with prototype, 0 types
+- [orbis/InvitationDialog.h](/ai/en/api/InvitationDialog.md): 9 functions, 0 with prototype, 0 types
+- [orbis/Ipmi.h](/ai/en/api/Ipmi.md): 86 functions, 0 with prototype, 0 types
+- [orbis/JitBridge.h](/ai/en/api/JitBridge.md): 10 functions, 0 with prototype, 0 types
+- [orbis/JpegDec.h](/ai/en/api/JpegDec.md): 5 functions, 5 with prototype, 0 types
+- [orbis/JpegEnc.h](/ai/en/api/JpegEnc.md): 4 functions, 4 with prototype, 0 types
+- [orbis/JscCompiler.h](/ai/en/api/JscCompiler.md): 1 functions, 0 with prototype, 0 types
+- [orbis/Json.h](/ai/en/api/Json.md): 96 functions, 0 with prototype, 0 types
+- [orbis/Json2.h](/ai/en/api/Json2.md): 84 functions, 0 with prototype, 0 types
+- [orbis/KbEmulate.h](/ai/en/api/KbEmulate.md): 2 functions, 0 with prototype, 0 types
+- [orbis/Keyboard.h](/ai/en/api/Keyboard.md): 16 functions, 16 with prototype, 0 types
+- [orbis/LibcInternal.h](/ai/en/api/LibcInternal.md): 2926 functions, 0 with prototype, 0 types
+- [orbis/LoginDialog.h](/ai/en/api/LoginDialog.md): 7 functions, 0 with prototype, 0 types
+- [orbis/LoginService.h](/ai/en/api/LoginService.md): 3 functions, 0 with prototype, 0 types
+- [orbis/M4aacEnc.h](/ai/en/api/M4aacEnc.md): 5 functions, 0 with prototype, 0 types
+- [orbis/ManxWtf.h](/ai/en/api/ManxWtf.md): 8 functions, 0 with prototype, 0 types
+- [orbis/MetadataReaderWriter.h](/ai/en/api/MetadataReaderWriter.md): 29 functions, 0 with prototype, 0 types
+- [orbis/Mouse.h](/ai/en/api/Mouse.md): 5 functions, 0 with prototype, 0 types
+- [orbis/Move.h](/ai/en/api/Move.md): 12 functions, 0 with prototype, 0 types
+- [orbis/MoveTracker.h](/ai/en/api/MoveTracker.md): 18 functions, 0 with prototype, 0 types
+- [orbis/MsgDialog.h](/ai/en/api/MsgDialog.md): 10 functions, 10 with prototype, 0 types
+- [orbis/MusicCoreServerClient.h](/ai/en/api/MusicCoreServerClient.md): 22 functions, 0 with prototype, 0 types
+- [orbis/MusicCoreServerClientJsEx.h](/ai/en/api/MusicCoreServerClientJsEx.md): 3 functions, 0 with prototype, 0 types
+- [orbis/Net.h](/ai/en/api/Net.md): 174 functions, 36 with prototype, 0 types
+- [orbis/NetCtl.h](/ai/en/api/NetCtl.md): 3 functions, 2 with prototype, 1 types
+- [orbis/NetCtlApDialog.h](/ai/en/api/NetCtlApDialog.md): 7 functions, 0 with prototype, 0 types
+- [orbis/Ngs2.h](/ai/en/api/Ngs2.md): 44 functions, 0 with prototype, 0 types
+- [orbis/NpAuth.h](/ai/en/api/NpAuth.md): 10 functions, 0 with prototype, 0 types
+- [orbis/NpCommerce.h](/ai/en/api/NpCommerce.md): 11 functions, 0 with prototype, 0 types
+- [orbis/NpCommon.h](/ai/en/api/NpCommon.md): 188 functions, 3 with prototype, 0 types
+- [orbis/NpFriendListDialog.h](/ai/en/api/NpFriendListDialog.md): 9 functions, 0 with prototype, 0 types
+- [orbis/NpManager.h](/ai/en/api/NpManager.md): 168 functions, 2 with prototype, 0 types
+- [orbis/NpMatching2.h](/ai/en/api/NpMatching2.md): 60 functions, 0 with prototype, 0 types
+- [orbis/NpParty.h](/ai/en/api/NpParty.md): 21 functions, 0 with prototype, 0 types
+- [orbis/NpProfileDialog.h](/ai/en/api/NpProfileDialog.md): 8 functions, 0 with prototype, 0 types
+- [orbis/NpScore.h](/ai/en/api/NpScore.md): 38 functions, 0 with prototype, 0 types
+- [orbis/NpSignaling.h](/ai/en/api/NpSignaling.md): 24 functions, 0 with prototype, 0 types
+- [orbis/NpSns.h](/ai/en/api/NpSns.md): 17 functions, 0 with prototype, 0 types
+- [orbis/NpSnsFacebookDialog.h](/ai/en/api/NpSnsFacebookDialog.md): 7 functions, 0 with prototype, 0 types
+- [orbis/NpTrophy.h](/ai/en/api/NpTrophy.md): 27 functions, 8 with prototype, 0 types
+- [orbis/NpTus.h](/ai/en/api/NpTus.md): 100 functions, 0 with prototype, 0 types
+- [orbis/NpUtility.h](/ai/en/api/NpUtility.md): 57 functions, 0 with prototype, 0 types
+- [orbis/NpWebApi.h](/ai/en/api/NpWebApi.md): 51 functions, 0 with prototype, 0 types
+- [orbis/OrbisCompat.h](/ai/en/api/OrbisCompat.md): 125 functions, 0 with prototype, 0 types
+- [orbis/OrbisCompatForVideoService.h](/ai/en/api/OrbisCompatForVideoService.md): 101 functions, 0 with prototype, 0 types
+- [orbis/Pad.h](/ai/en/api/Pad.md): 85 functions, 18 with prototype, 0 types
+- [orbis/PadTracker.h](/ai/en/api/PadTracker.md): 6 functions, 0 with prototype, 0 types
+- [orbis/Pigletv2VSH.h](/ai/en/api/Pigletv2VSH.md): 5 functions, 5 with prototype, 0 types
+- [orbis/PlayGoDialog.h](/ai/en/api/PlayGoDialog.md): 7 functions, 0 with prototype, 0 types
+- [orbis/PlayReady.h](/ai/en/api/PlayReady.md): 30 functions, 0 with prototype, 0 types
+- [orbis/PngDec.h](/ai/en/api/PngDec.md): 5 functions, 5 with prototype, 0 types
+- [orbis/PngEnc.h](/ai/en/api/PngEnc.md): 4 functions, 4 with prototype, 0 types
+- [orbis/Psm.h](/ai/en/api/Psm.md): 2 functions, 0 with prototype, 0 types
+- [orbis/PsmKitSystem.h](/ai/en/api/PsmKitSystem.md): 1 functions, 0 with prototype, 0 types
+- [orbis/PsmUtil.h](/ai/en/api/PsmUtil.md): 8 functions, 0 with prototype, 0 types
+- [orbis/Random.h](/ai/en/api/Random.md): 1 functions, 0 with prototype, 0 types
+- [orbis/RegMgr.h](/ai/en/api/RegMgr.md): 44 functions, 6 with prototype, 0 types
+- [orbis/Remoteplay.h](/ai/en/api/Remoteplay.md): 11 functions, 0 with prototype, 0 types
+- [orbis/Rtc.h](/ai/en/api/Rtc.md): 39 functions, 13 with prototype, 2 types
+- [orbis/Rudp.h](/ai/en/api/Rudp.md): 34 functions, 0 with prototype, 0 types
+- [orbis/SaveData.h](/ai/en/api/SaveData.md): 35 functions, 13 with prototype, 0 types
+- [orbis/SaveDataDialog.h](/ai/en/api/SaveDataDialog.md): 10 functions, 0 with prototype, 0 types
+- [orbis/Scm.h](/ai/en/api/Scm.md): 1 functions, 0 with prototype, 0 types
+- [orbis/ScreenShot.h](/ai/en/api/ScreenShot.md): 12 functions, 8 with prototype, 0 types
+- [orbis/ShareFactoryUtil.h](/ai/en/api/ShareFactoryUtil.md): 2 functions, 0 with prototype, 0 types
+- [orbis/SharePlay.h](/ai/en/api/SharePlay.md): 8 functions, 0 with prototype, 0 types
+- [orbis/ShareUtility.h](/ai/en/api/ShareUtility.md): 17 functions, 0 with prototype, 0 types
+- [orbis/ShellUIUtil.h](/ai/en/api/ShellUIUtil.md): 5 functions, 2 with prototype, 0 types
+- [orbis/SigninDialog.h](/ai/en/api/SigninDialog.md): 7 functions, 0 with prototype, 0 types
+- [orbis/SocialScreen.h](/ai/en/api/SocialScreen.md): 3 functions, 0 with prototype, 0 types
+- [orbis/SocialScreenDialog.h](/ai/en/api/SocialScreenDialog.md): 3 functions, 0 with prototype, 0 types
+- [orbis/Ssl.h](/ai/en/api/Ssl.md): 204 functions, 1 with prototype, 1 types
+- [orbis/SysCore.h](/ai/en/api/SysCore.md): 48 functions, 1 with prototype, 0 types
+- [orbis/SysUtil.h](/ai/en/api/SysUtil.md): 21 functions, 1 with prototype, 0 types
+- [orbis/Sysmodule.h](/ai/en/api/Sysmodule.md): 12 functions, 5 with prototype, 0 types
+- [orbis/SystemGesture.h](/ai/en/api/SystemGesture.md): 22 functions, 0 with prototype, 0 types
+- [orbis/SystemService.h](/ai/en/api/SystemService.md): 84 functions, 18 with prototype, 0 types
+- [orbis/Ult.h](/ai/en/api/Ult.md): 64 functions, 0 with prototype, 0 types
+- [orbis/UpdateService.h](/ai/en/api/UpdateService.md): 2 functions, 0 with prototype, 0 types
+- [orbis/UsbStorage.h](/ai/en/api/UsbStorage.md): 9 functions, 0 with prototype, 0 types
+- [orbis/Usbd.h](/ai/en/api/Usbd.md): 62 functions, 46 with prototype, 0 types
+- [orbis/UserService.h](/ai/en/api/UserService.md): 340 functions, 10 with prototype, 0 types
+- [orbis/VdecCore.h](/ai/en/api/VdecCore.md): 10 functions, 0 with prototype, 0 types
+- [orbis/VideoCoreServerInterface.h](/ai/en/api/VideoCoreServerInterface.md): 18 functions, 0 with prototype, 0 types
+- [orbis/VideoOut.h](/ai/en/api/VideoOut.md): 128 functions, 11 with prototype, 0 types
+- [orbis/VideoRecording.h](/ai/en/api/VideoRecording.md): 10 functions, 0 with prototype, 0 types
+- [orbis/Videodec.h](/ai/en/api/Videodec.md): 7 functions, 0 with prototype, 0 types
+- [orbis/Videodec2.h](/ai/en/api/Videodec2.md): 11 functions, 0 with prototype, 0 types
+- [orbis/Voice.h](/ai/en/api/Voice.md): 28 functions, 0 with prototype, 0 types
+- [orbis/VoiceQoS.h](/ai/en/api/VoiceQoS.md): 20 functions, 0 with prototype, 0 types
+- [orbis/VrServiceDialog.h](/ai/en/api/VrServiceDialog.md): 7 functions, 0 with prototype, 0 types
+- [orbis/VrTracker.h](/ai/en/api/VrTracker.md): 18 functions, 0 with prototype, 0 types
+- [orbis/WebAppBundle.h](/ai/en/api/WebAppBundle.md): 1 functions, 0 with prototype, 0 types
+- [orbis/WebBrowserDialog.h](/ai/en/api/WebBrowserDialog.md): 10 functions, 0 with prototype, 0 types
+- [orbis/WebBrowserInjectedBundle.h](/ai/en/api/WebBrowserInjectedBundle.md): 1 functions, 0 with prototype, 0 types
+- [orbis/WebCdlgInjectedBundle.h](/ai/en/api/WebCdlgInjectedBundle.md): 1 functions, 0 with prototype, 0 types
+- [orbis/WebKit2.h](/ai/en/api/WebKit2.md): 1021 functions, 0 with prototype, 0 types
+- [orbis/WebKit2ForVideoService.h](/ai/en/api/WebKit2ForVideoService.md): 982 functions, 0 with prototype, 0 types
+- [orbis/WebKit2Secure.h](/ai/en/api/WebKit2Secure.md): 1021 functions, 0 with prototype, 0 types
+- [orbis/WkFontConfig.h](/ai/en/api/WkFontConfig.md): 1 functions, 0 with prototype, 0 types
+- [orbis/Xml.h](/ai/en/api/Xml.md): 182 functions, 0 with prototype, 0 types
+- [orbis/Zlib.h](/ai/en/api/Zlib.md): 5 functions, 5 with prototype, 0 types
+- [orbis/_types/Np.h](/ai/en/api/types-Np.md): 0 functions, 0 with prototype, 4 types
+- [orbis/_types/appinst_util.h](/ai/en/api/types-appinst_util.md): 0 functions, 0 with prototype, 1 types
+- [orbis/_types/audio_out.h](/ai/en/api/types-audio_out.md): 0 functions, 0 with prototype, 6 types
+- [orbis/_types/bgft.h](/ai/en/api/types-bgft.md): 0 functions, 0 with prototype, 16 types
+- [orbis/_types/common_dialog.h](/ai/en/api/types-common_dialog.md): 0 functions, 0 with prototype, 3 types
+- [orbis/_types/error_dialog.h](/ai/en/api/types-error_dialog.md): 0 functions, 0 with prototype, 2 types
+- [orbis/_types/errors.h](/ai/en/api/types-errors.md): 0 functions, 0 with prototype, 0 types
+- [orbis/_types/gnm.h](/ai/en/api/types-gnm.md): 0 functions, 0 with prototype, 1 types
+- [orbis/_types/http.h](/ai/en/api/types-http.md): 0 functions, 0 with prototype, 4 types
+- [orbis/_types/ime_dialog.h](/ai/en/api/types-ime_dialog.md): 0 functions, 0 with prototype, 17 types
+- [orbis/_types/jpeg.h](/ai/en/api/types-jpeg.md): 0 functions, 0 with prototype, 9 types
+- [orbis/_types/kernel.h](/ai/en/api/types-kernel.md): 0 functions, 0 with prototype, 26 types
+- [orbis/_types/keyboard.h](/ai/en/api/types-keyboard.md): 0 functions, 0 with prototype, 2 types
+- [orbis/_types/libusb.h](/ai/en/api/types-libusb.md): 0 functions, 0 with prototype, 11 types
+- [orbis/_types/msg_dialog.h](/ai/en/api/types-msg_dialog.md): 0 functions, 0 with prototype, 14 types
+- [orbis/_types/net.h](/ai/en/api/types-net.md): 0 functions, 0 with prototype, 17 types
+- [orbis/_types/pad.h](/ai/en/api/types-pad.md): 0 functions, 0 with prototype, 12 types
+- [orbis/_types/png.h](/ai/en/api/types-png.md): 0 functions, 0 with prototype, 9 types
+- [orbis/_types/pthread.h](/ai/en/api/types-pthread.md): 0 functions, 0 with prototype, 12 types
+- [orbis/_types/rtc.h](/ai/en/api/types-rtc.md): 0 functions, 0 with prototype, 1 types
+- [orbis/_types/save_data.h](/ai/en/api/types-save_data.md): 0 functions, 0 with prototype, 17 types
+- [orbis/_types/shell_ui.h](/ai/en/api/types-shell_ui.md): 0 functions, 0 with prototype, 1 types
+- [orbis/_types/sys_service.h](/ai/en/api/types-sys_service.md): 0 functions, 0 with prototype, 10 types
+- [orbis/_types/sysmodule.h](/ai/en/api/types-sysmodule.md): 0 functions, 0 with prototype, 2 types
+- [orbis/_types/user.h](/ai/en/api/types-user.md): 0 functions, 0 with prototype, 7 types
+- [orbis/_types/video.h](/ai/en/api/types-video.md): 0 functions, 0 with prototype, 7 types
+- [orbis/libc.h](/ai/en/api/libc.md): 2465 functions, 0 with prototype, 0 types
+- [orbis/libkernel.h](/ai/en/api/libkernel.md): 338 functions, 226 with prototype, 1 types
+- [orbis/libmonocompiler.h](/ai/en/api/libmonocompiler.md): 35 functions, 0 with prototype, 0 types
+- [orbis/libmonocompilerbridge.h](/ai/en/api/libmonocompilerbridge.md): 164 functions, 0 with prototype, 0 types
+- [orbis/libmonovm.h](/ai/en/api/libmonovm.md): 129 functions, 36 with prototype, 40 types
+- [orbis/libmonovmbridge.h](/ai/en/api/libmonovmbridge.md): 158 functions, 0 with prototype, 0 types
+
+## Other
+
+- [Error codes](/ai/en/errors.md)
+- [Sysmodule ids](/ai/en/sysmodules.md)
+- [Commit history](/ai/en/history.md)

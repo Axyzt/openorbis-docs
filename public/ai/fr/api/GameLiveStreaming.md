@@ -1,0 +1,40 @@
+# orbis/GameLiveStreaming.h
+
+```c
+#include <orbis/GameLiveStreaming.h>
+```
+
+## Symboles sans prototype (déclarés void nom(); : paramètres et retour inconnus) (GameLiveStreaming.h)
+
+```text
+sceGameLiveStreamingApplySocialFeedbackMessageFilter  NqkTzemliC0  -lSceGameLiveStreaming
+sceGameLiveStreamingClearPresetSocialFeedbackCommands  FcHBfHjFXkA  -lSceGameLiveStreaming
+sceGameLiveStreamingClearSocialFeedbackMessages  lZ2Sd0uEvpo  -lSceGameLiveStreaming
+sceGameLiveStreamingClearSpoilerTag  6c2zGtThFww  -lSceGameLiveStreaming
+sceGameLiveStreamingEnableLiveStreaming  dWM80AX39o4  -lSceGameLiveStreaming
+sceGameLiveStreamingEnableSocialFeedback  wBOQWjbWMfU  -lSceGameLiveStreaming
+sceGameLiveStreamingGetCurrentBroadcastScreenLayout  aRSQNqbats4  -lSceGameLiveStreaming
+sceGameLiveStreamingGetCurrentStatus  CoPMx369EqM  -lSceGameLiveStreaming
+sceGameLiveStreamingGetCurrentStatus2  lK8dLBNp9OE  -lSceGameLiveStreaming
+sceGameLiveStreamingGetProgramInfo  OIIm19xu+NM  -lSceGameLiveStreaming
+sceGameLiveStreamingGetSocialFeedbackMessages  PMx7N4WqNdo  -lSceGameLiveStreaming
+sceGameLiveStreamingGetSocialFeedbackMessagesCount  yeQKjHETi40  -lSceGameLiveStreaming
+sceGameLiveStreamingInitialize  kvYEw2lBndk  -lSceGameLiveStreaming
+sceGameLiveStreamingPermitLiveStreaming  K0QxEbD7q+c  -lSceGameLiveStreaming
+sceGameLiveStreamingPermitServerSideRecording  -EHnU68gExU  -lSceGameLiveStreaming
+sceGameLiveStreamingPostSocialMessage  hggKhPySVgI  -lSceGameLiveStreaming
+sceGameLiveStreamingSetCameraFrameSetting  3PSiwAzFISE  -lSceGameLiveStreaming
+sceGameLiveStreamingSetGuardAreas  Gw6S4oqlY7E  -lSceGameLiveStreaming
+sceGameLiveStreamingSetInvitationSessionId  QmQYwQ7OTJI  -lSceGameLiveStreaming
+sceGameLiveStreamingSetLinkCommentPreset  Sb5bAXyUt5c  -lSceGameLiveStreaming
+sceGameLiveStreamingSetMaxBitrate  q-kxuaF7URU  -lSceGameLiveStreaming
+sceGameLiveStreamingSetMetadata  hUY-mSOyGL0  -lSceGameLiveStreaming
+sceGameLiveStreamingSetPresetSocialFeedbackCommands  ycodiP2I0xo  -lSceGameLiveStreaming
+sceGameLiveStreamingSetPresetSocialFeedbackCommandsDescription  x6deXUpQbBo  -lSceGameLiveStreaming
+sceGameLiveStreamingSetSpoilerTag  ZuX+zzz2DkA  -lSceGameLiveStreaming
+sceGameLiveStreamingSetStandbyScreenResource  MLvYI86FFAo  -lSceGameLiveStreaming
+sceGameLiveStreamingStartSocialFeedbackMessageFiltering  Y1WxX7dPMCw  -lSceGameLiveStreaming
+sceGameLiveStreamingStopSocialFeedbackMessageFiltering  bYuGUBuIsaY  -lSceGameLiveStreaming
+sceGameLiveStreamingTerminate  9yK6Fk8mKOQ  -lSceGameLiveStreaming
+```
+

@@ -1,0 +1,112 @@
+# orbis/OrbisCompatForVideoService.h
+
+```c
+#include <orbis/OrbisCompatForVideoService.h>
+```
+
+## Symboles sans prototype (déclarés void nom(); : paramètres et retour inconnus) (OrbisCompatForVideoService.h)
+
+```text
+_ZN19JITSharedDataMemory15shared_mallinfoEv  FWuKSBWcWpY  -lSceJitBridge
+_ZN19JITSharedDataMemory9sbrk_infoE  1yYzosuMlRQ  -lSceJitBridge
+_ZN19JITSharedTextMemory15shared_mallinfoEv  HtBKMIkuZes  -lSceJitBridge
+_ZN19JITSharedTextMemory9sbrk_infoE  gIc9KgCsbRg  -lSceJitBridge
+_ZN3sce10CanvasUtil11bindTextureEhPv  9DPmPJF3ZRE  -lSceOrbisCompatForVideoService
+_ZN3sce6Canvas6handleEh  bXWk2plwD-I  -lSceOrbisCompatForVideoService
+_ZN3sce6Canvas9acquireIdEv  k9v2fIJ8mFQ  -lSceOrbisCompatForVideoService
+_ZN3sce6Canvas9releaseIdEh  +-CQzDf6kOc  -lSceOrbisCompatForVideoService
+_ZN4Manx10FontStream4openEPKcPv  wDN73R0zRVw  -lSceOrbisCompatForVideoService
+_ZN4Manx10FontStream4readEPvjS1_  sCIKCGXjHK8  -lSceOrbisCompatForVideoService
+_ZN4Manx10FontStream4seekEjPv  gOGGCaj+TLE  -lSceOrbisCompatForVideoService
+_ZN4Manx10FontStream4sizeEPv  3if2Hu9QawY  -lSceOrbisCompatForVideoService
+_ZN4Manx10FontStream5closeEPv  XIkYgmejQxc  -lSceOrbisCompatForVideoService
+_ZN4Manx10FontStream6createEv  Z9WsstrGsZc  -lSceOrbisCompatForVideoService
+_ZN4Manx10FontStream7destroyEPv  vrFU0cMVEBs  -lSceOrbisCompatForVideoService
+_ZN4Manx11getFontDataEPKcPPvPj  uo3JXMzZRLM  -lSceOrbisCompatForVideoService
+_ZN4Manx11getFontNameEPKwjPKcRNS_17FontSynthesisHintE  cJha2OgVEw0  -lSceOrbisCompatForVideoService
+_ZN4Manx11getFontPathEPKwj  CILQQaLK8kg  -lSceOrbisCompatForVideoService
+_ZN4Manx11MediaPlayer12supportsTypeEPKcS2_  27ZvxOPJzt8  -lSceOrbisCompatForVideoService
+_ZN4Manx12getFontScaleEPKwj  wJvtSG39UTY  -lSceOrbisCompatForVideoService
+_ZN4Manx15ProcessLauncher6launchEPKcPiS3_  6d5h3ZgzNmA  -lSceOrbisCompatForVideoService
+_ZN4Manx18getDefaultFontPathEv  UYh1S31dB8M  -lSceOrbisCompatForVideoService
+_ZN4Manx19getFontWeightOffsetEPKwj  MJAGcIT3D1w  -lSceOrbisCompatForVideoService
+_ZN4Manx21DisplayRefreshMonitor10waitVblankEv  vXvLTrtRn90  -lSceOrbisCompatForVideoService
+_ZN4Manx21DisplayRefreshMonitor4stopEv  U0EOfsJ6Euw  -lSceOrbisCompatForVideoService
+_ZN4Manx21DisplayRefreshMonitor5startEv  dOB63+1z+QE  -lSceOrbisCompatForVideoService
+_ZN4Manx21DisplayRefreshMonitorC1Ev  akvKAVg-uyk  -lSceOrbisCompatForVideoService
+_ZN4Manx21DisplayRefreshMonitorD1Ev  AZb2Bl9bMsk  -lSceOrbisCompatForVideoService
+_ZN4Manx21getPlatformFamilyListEPKwj  ZJPqg9OExng  -lSceOrbisCompatForVideoService
+_ZN4Manx27monotonicallyIncreasingTimeEv  SWUBqIUFFjM  -lSceOrbisCompatForVideoService
+_ZN4Manx6Bundle6createEv  4lKmeH7ib7w  -lSceOrbisCompatForVideoService
+_ZN4Manx6Screen14availableWidthEv  diU1x2QioOE  -lSceOrbisCompatForVideoService
+_ZN4Manx6Screen15availableHeightEv  uKTxb5P1CQ0  -lSceOrbisCompatForVideoService
+_ZN4Manx6Screen5widthEv  R5+WvSLQgec  -lSceOrbisCompatForVideoService
+_ZN4Manx6Screen6heightEv  NPm90V3xkv4  -lSceOrbisCompatForVideoService
+_ZN4Manx6System21defaultThreadPriorityEv  MvgmWLuycpI  -lSceOrbisCompatForVideoService
+_ZN4Manx6System6osNameEv  2FHeipL4TDM  -lSceOrbisCompatForVideoService
+_ZN4Manx7RunLoop3runEv  D-Om2SCd1RA  -lSceOrbisCompatForVideoService
+_ZN4Manx7RunLoop4initEv  baBvKjivwxQ  -lSceOrbisCompatForVideoService
+_ZN4Manx7RunLoop4pollEv  K7XzBKsFyaI  -lSceOrbisCompatForVideoService
+_ZN4Manx7RunLoop7currentEv  9s9O6EEZzuU  -lSceOrbisCompatForVideoService
+_ZN4Manx8Gamepads6createEv  K5Krt9eME4k  -lSceOrbisCompatForVideoService
+_ZN9JITBridge12ringDoorbellEiNS_8DoorbellE  SIV74lgzM60  -lSceJitBridge
+_ZN9JITBridge12waitDoorbellEi  Db6xmY7At2g  -lSceJitBridge
+_ZN9JITBridge14shutdownFromVMEPS_b  ISUUjW5I+7Q  -lSceJitBridge
+_ZN9JITBridge16initializeFromVMEPKcPPcPKNS_11RestartDataE  PYqhIaBQ4T4  -lSceJitBridge
+_ZN9JITBridge20shutdownFromCompilerEPS_b  HQgBJvkdrfA  -lSceJitBridge
+closedir  XepdqehVYe4  -lSceLibcInternal
+crc32  jTKhlnqi5+o  -lSceOrbisCompatForVideoService
+curl_easy_cleanup  HD+IPUl76Hs  -lSceOrbisCompatForVideoService
+curl_easy_getinfo  ZhOwNq3lcpk  -lSceOrbisCompatForVideoService
+curl_easy_init  NUbq2aNGojo  -lSceOrbisCompatForVideoService
+curl_easy_pause  yQ7SgQu4L98  -lSceOrbisCompatForVideoService
+curl_easy_perform  7KQckhaDi18  -lSceOrbisCompatForVideoService
+curl_easy_recv  0i8EaWOLjcY  -lSceOrbisCompatForVideoService
+curl_easy_reset  N5yPp5dHBQE  -lSceOrbisCompatForVideoService
+curl_easy_send  MhymOvp1NkU  -lSceOrbisCompatForVideoService
+curl_easy_setopt  DiBmbfiH8J4  -lSceOrbisCompatForVideoService
+curl_easy_strerror  NGTkAHTkViY  -lSceOrbisCompatForVideoService
+curl_global_cleanup  YkyOTEcu7vA  -lSceOrbisCompatForVideoService
+curl_global_init  I38s92i-Xjk  -lSceOrbisCompatForVideoService
+curl_multi_add_handle  mQBD4RanvTc  -lSceOrbisCompatForVideoService
+curl_multi_cleanup  xyRRwQMH5ug  -lSceOrbisCompatForVideoService
+curl_multi_fdset  SyLtMxQlS6M  -lSceOrbisCompatForVideoService
+curl_multi_info_read  ea8LaHOKFDA  -lSceOrbisCompatForVideoService
+curl_multi_init  wXEc3+fNcO4  -lSceOrbisCompatForVideoService
+curl_multi_perform  9cpxUNV97mM  -lSceOrbisCompatForVideoService
+curl_multi_remove_handle  7ShPrvjazws  -lSceOrbisCompatForVideoService
+curl_multi_setopt  hGv08dyfsNQ  -lSceOrbisCompatForVideoService
+curl_multi_timeout  lxail8CxrHk  -lSceOrbisCompatForVideoService
+curl_share_cleanup  5b-D80m2TKc  -lSceOrbisCompatForVideoService
+curl_share_init  KBTWh1VVa-8  -lSceOrbisCompatForVideoService
+curl_share_setopt  b3SWcncY+A0  -lSceOrbisCompatForVideoService
+curl_slist_append  MDgMnL6At94  -lSceOrbisCompatForVideoService
+curl_slist_free_all  k76sC3mIVw4  -lSceOrbisCompatForVideoService
+curl_version_info  pZvrLdhriNk  -lSceOrbisCompatForVideoService
+deflate  gnWUEMlAxZY  -lSceOrbisCompatForVideoService
+deflateBound  VCIAd+nrADw  -lSceOrbisCompatForVideoService
+deflateEnd  Z0pL-Tae6N4  -lSceOrbisCompatForVideoService
+deflateInit2_  fKk7unahoVM  -lSceOrbisCompatForVideoService
+deflateReset  mhD00YrjSbg  -lSceOrbisCompatForVideoService
+gethostbyname_r  dt8ermYp-Wc  -lSceOrbisCompatForVideoService
+inflate  dbDvWQUel6A  -lSceOrbisCompatForVideoService
+inflateEnd  XVx6JyC0Mv4  -lSceOrbisCompatForVideoService
+inflateInit_  7U8ohGrno28  -lSceOrbisCompatForVideoService
+inflateInit2_  MM-aVBE7p-A  -lSceOrbisCompatForVideoService
+inflateReset  sUO777nQSTQ  -lSceOrbisCompatForVideoService
+opendir  ay3uROQAc5A  -lSceLibcInternal
+pa_pop_marker  x4-3rrCkF1s  -lSceOrbisCompatForVideoService
+pa_push_marker  jQ06QCNi21g  -lSceOrbisCompatForVideoService
+pa_sync  8VBA6xuvSBA  -lSceOrbisCompatForVideoService
+readdir_r  J0kng1yac3M  -lSceLibcInternal
+ShCompile  sydJTxUiLLI  -lSceOrbisCompatForVideoService
+ShConstructCompiler  NwnJ8AZrQ7o  -lSceOrbisCompatForVideoService
+ShDestruct  PGlO4u5duZc  -lSceOrbisCompatForVideoService
+ShGetInfo  nD4xNIeYpNY  -lSceOrbisCompatForVideoService
+ShGetInfoLog  BzRoMQieW4M  -lSceOrbisCompatForVideoService
+ShGetObjectCode  YUMHWSf3tbo  -lSceOrbisCompatForVideoService
+ShInitBuiltInResources  bqfbyf-YJ3c  -lSceOrbisCompatForVideoService
+ShInitialize  IafjN9FBQyM  -lSceOrbisCompatForVideoService
+uncompress  ROw6faazl58  -lSceOrbisCompatForVideoService
+```
+
