@@ -1,6 +1,6 @@
 import { studioText } from '@/lib/studio-i18n';
 import Link from 'next/link';
-import Live from '@/components/Live';
+import { Blocks, Braces, Download, FolderPlus, Link2, Play } from 'lucide-react';
 import Lookup from '@/components/Lookup';
 import { CommitList } from '@/components/Commits';
 import { ui } from '@/lib/i18n';
@@ -23,30 +23,31 @@ export default async function Home({ params }) {
   const stats = json('stats');
   const commits = json('commits');
   const sx = studioText(lang);
-  const title = (slug) => nav(lang).flatMap((g) => g.items).find((p) => p.slug === slug).title;
-  const names = ['scePadOpen', 'sceVideoOutSubmitFlip', 'sceKernelUsleep', 'sceAudioOutOutput', 'sceUserServiceInitialize', 'sceSysmoduleLoadModule', 'sceNetPoolCreate'];
-  const tile = (i, kind, href, children) => {
-    const [sec, size = ''] = kind.split(' ');
-    return <Link className={`tile ${size}`} data-sec={sec} style={{ '--i': i }} href={`/${lang}/${href}/`} prefetch={false}>{children}</Link>;
-  };
+  const page = (slug) => nav(lang).flatMap((g) => g.items).find((p) => p.slug === slug).title;
+  const entries = [
+    ['docs/installation', Download, page('installation')],
+    ['docs/first-project', Play, page('first-project')],
+    ['studio', Blocks, sx.page, sx.lead],
+    ['new', FolderPlus, t.projPage, t.projLead],
+    ['libs', Link2, t.libsPage, t.libsPaste],
+    ['api', Braces, t.api, `${stats.functions.toLocaleString(lang)} · ${stats.headers} headers`],
+  ];
   return (
     <div className="page home">
       <h1>{t.homeTitle}</h1>
       <p className="lead">{t.homeLead}</p>
-      <Lookup lang={lang} t={t} count={3} />
+      <Lookup lang={lang} t={t} count={4} />
 
-      <nav className="tiles" aria-label={t.tools}>
-        {tile(0, 'tools big', 'studio', <><span className="stack" aria-hidden="true"><i>{sx.b_pressed} CROSS</i><i>{sx.b_add} +1</i><i>{sx.b_rumble}</i></span><b>{sx.page}</b><span>{sx.lead}</span></>)}
-        {tile(1, 'ref wide', 'api', <><span className="num">{stats.functions.toLocaleString(lang)}</span><Live items={names} delay={600} /><b>{t.api}</b></>)}
-        {tile(2, 'g0', 'docs/installation', <b>{title('installation')}</b>)}
-        {tile(3, 'g1', 'new', <b>{t.projPage}</b>)}
-        {tile(4, 'g4 wide', 'history', <><Live items={commits.slice(0, 6).map((c) => c.subject)} delay={1900} every={4100} /><b>{t.history}</b><span>{stats.commits} commits</span></>)}
-        {tile(5, 'g2', 'libs', <b>{t.libsPage}</b>)}
-        {tile(6, 'g3', 'nid', <b>{t.nid}</b>)}
-        {tile(7, 'g5', 'errors', <><span className="num">{stats.errors}</span><b>{t.errors}</b></>)}
-        {tile(8, 'g6', 'ai', <b>{t.ai}</b>)}
-        {tile(9, 'g0 wide', 'docs/first-project', <b>{title('first-project')}</b>)}
-      </nav>
+      <ul className="entries">
+        {entries.map(([href, Icon, label, note]) => (
+          <li key={href}>
+            <Link href={`/${lang}/${href}/`} prefetch={false}>
+              <Icon aria-hidden="true" />
+              <span><b>{label}</b>{note && <small>{note}</small>}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
 
       <h2>{t.homeBuild}</h2>
       <figure className="code">
@@ -55,8 +56,8 @@ export default async function Home({ params }) {
       </figure>
 
       <div className="contents">
-        {nav(lang).map((g, i) => (
-          <section key={g.title} data-sec={`g${i}`}>
+        {nav(lang).map((g) => (
+          <section key={g.title}>
             <h2>{g.title}</h2>
             <ul>{g.items.map((p) => <li key={p.slug}><Link href={`/${lang}/docs/${p.slug}/`} prefetch={false}>{p.title}</Link></li>)}</ul>
           </section>

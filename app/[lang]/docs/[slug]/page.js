@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { CommitList } from '@/components/Commits';
 import { ui } from '@/lib/i18n';
@@ -30,7 +31,7 @@ export default async function DocPage({ params }) {
       <article>
         <h1>{page.title}</h1>
         {page.summary && <p className="lead">{page.summary}</p>}
-        <p className="meta"><a href={`/ai/${lang}/docs/${slug}.md`}>{t.asMarkdown}</a></p>
+        <p className="meta"><a href={`/ai/${lang}/docs/${slug}.md`}><FileText aria-hidden="true" />{t.asMarkdown}</a></p>
         {fallback && <aside className="callout note"><p>{t.fallback}</p></aside>}
         <div className="prose" lang={fallback ? 'en' : undefined} dangerouslySetInnerHTML={{ __html: html }} />
         {called.length > 0 && (
@@ -46,8 +47,8 @@ export default async function DocPage({ params }) {
           </section>
         )}
         <nav className="pager">
-          {prev ? <Link href={`/${lang}/docs/${prev.slug}/`}><small>{t.prev}</small>{prev.title}</Link> : <span />}
-          {next && <Link href={`/${lang}/docs/${next.slug}/`} className="next"><small>{t.next}</small>{next.title}</Link>}
+          {prev ? <Link href={`/${lang}/docs/${prev.slug}/`}><small><ChevronLeft aria-hidden="true" />{t.prev}</small>{prev.title}</Link> : <span />}
+          {next && <Link href={`/${lang}/docs/${next.slug}/`} className="next"><small>{t.next}<ChevronRight aria-hidden="true" /></small>{next.title}</Link>}
         </nav>
       </article>
       {toc.length > 1 && (

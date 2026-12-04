@@ -1,4 +1,5 @@
 'use client';
+import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { MODULES, project, prepareScript } from '@/lib/project';
 import { zip } from '@/lib/zip';
@@ -32,7 +33,7 @@ export default function Generator({ t, template }) {
       <div className="chips" role="group" aria-label={t.projModules}>
         {MODULES.map((m) => <button type="button" key={m.id} aria-pressed={form.modules.includes(m.id)} onClick={() => toggle(m.id)}>{m.label}</button>)}
       </div>
-      <button type="button" className="primary" onClick={download}>{t.projDownload} {p.dir}.zip</button>
+      <button type="button" className="primary" onClick={download}><Download aria-hidden="true" />{t.projDownload} {p.dir}.zip</button>
       <figure className="code"><figcaption><span>terminal</span><button type="button" data-copy>{t.copy}</button></figcaption><pre><code>{`unzip ${p.dir}.zip\ncd ${p.dir}\nsh prepare.sh\nmake`}</code></pre></figure>
       <p className="meta">{t.projNote}</p>
       <figure className="code"><figcaption><span>{p.dir}/main.cpp</span><button type="button" data-copy>{t.copy}</button></figcaption><pre><code>{p.main}</code></pre></figure>

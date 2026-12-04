@@ -1,8 +1,12 @@
 'use client';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Bell, Blocks, Circle, Download, FileCode, FilePen, FileText, Folder, FolderPlus, Gamepad2, GripVertical, Hand, Hash, Lightbulb, MousePointerClick, Plus, RotateCcw, Square, Store, Timer, Trash2, Triangle, Type, Vibrate, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { BLOCKS, BUTTONS, COLORS, KINDS, boot, canDrop, defaults, edit, fileName, findBlock, insert, moveTo, newBlock, shift, step, studioFiles, userPath } from '@/lib/studio';
 import { zip } from '@/lib/zip';
 
+const ICONS = { text: Type, counter: Hash, add: Plus, pressed: MousePointerClick, held: Hand, light: Lightbulb, rumble: Vibrate, notify: Bell, log: FileText, mkdir: FolderPlus, write: FilePen, wait: Timer };
+const KIND_ICONS = { blocks: Blocks, pad: Gamepad2, files: Folder, store: Store };
+const PAD_ICONS = { CROSS: X, CIRCLE: Circle, SQUARE: Square, TRIANGLE: Triangle, UP: ArrowUp, DOWN: ArrowDown, LEFT: ArrowLeft, RIGHT: ArrowRight };
 const KEY = 'oo-studio-v1';
 const DRAG = 'application/x-oo-block';
 
@@ -57,15 +61,16 @@ export default function Studio({ s, t, sources, shots }) {
   const list = (blocks, target) => (
     <div className={`zone${zone === target ? ' on' : ''}`} onDragOver={allow} onDrop={drop(target)} onClick={(e) => { e.stopPropagation(); setZone(target); }}>
       {blocks.map((b, i) => (
-        <div key={b.id} className={`block g-${BLOCKS[b.type].group}`} onDragOver={allow} onDrop={drop(target, i)}>
+        <div key={b.id} className="block" onDragOver={allow} onDrop={drop(target, i)}>
           <div className="row">
-            <span className="grip" draggable onDragStart={dragData(`move:${b.id}`)} aria-hidden="true">⠿</span>
+            <span className="grip" draggable onDragStart={dragData(`move:${b.id}`)} aria-hidden="true"><GripVertical /></span>
+            <BlockIcon type={b.type} />
             <b>{s[`b_${b.type}`]}</b>
             {Object.keys(BLOCKS[b.type].fields).map((key) => field(b, key))}
             <span className="tools">
-              <button type="button" aria-label={s.up} onClick={() => setProgram((p) => shift(p, b.id, -1))}>↑</button>
-              <button type="button" aria-label={s.down} onClick={() => setProgram((p) => shift(p, b.id, 1))}>↓</button>
-              <button type="button" aria-label={s.remove} onClick={() => setProgram((p) => edit(p, b.id, () => []))}>×</button>
+              <button type="button" aria-label={s.up} onClick={() => setProgram((p) => shift(p, b.id, -1))}><ArrowUp aria-hidden="true" /></button>
+              <button type="button" aria-label={s.down} onClick={() => setProgram((p) => shift(p, b.id, 1))}><ArrowDown aria-hidden="true" /></button>
+              <button type="button" aria-label={s.remove} onClick={() => setProgram((p) => edit(p, b.id, () => []))}><Trash2 aria-hidden="true" /></button>
             </span>
           </div>
           {b.children && list(b.children, b.id)}
@@ -99,10 +104,12 @@ export default function Studio({ s, t, sources, shots }) {
       <div className="kinds" role="group">
         {KINDS.map((k) => (
           <button type="button" key={k} aria-pressed={state.kind === k} onClick={() => set({ kind: k, edits: {} })}>
-            <b>{s[`k_${k}`]}</b><span>{s[`d_${k}`]}</span>
+            <KindIcon kind={k} /><b>{s[`k_${k}`]}</b>
           </button>
         ))}
       </div>
+
+      <p className="kindnote">{s[`d_${state.kind}`]}</p>
 
       <div className="form">
         <label>{t.projFolder}<input value={state.name} onChange={(e) => set({ name: e.target.value, edits: {} })} spellCheck="false" /></label>
@@ -117,7 +124,7 @@ export default function Studio({ s, t, sources, shots }) {
         <>
           <h2>{s.palette}</h2>
           <div className="palette">
-            {Object.entries(BLOCKS).map(([type, def]) => <button type="button" key={type} className={`g-${def.group}`} draggable onDragStart={dragData(`new:${type}`)} onClick={() => add(type)}>{s[`b_${type}`]}</button>)}
+            {Object.keys(BLOCKS).map((type) => <button type="button" key={type} draggable onDragStart={dragData(`new:${type}`)} onClick={() => add(type)}><BlockIcon type={type} />{s[`b_${type}`]}</button>)}
           </div>
           <p className="meta">{s.target}</p>
           <div className="workbench">
@@ -141,11 +148,11 @@ export default function Studio({ s, t, sources, shots }) {
       <div className="editor">
         <div>
           <ul>
-            {built.files.map(([path]) => <li key={path}><button type="button" aria-current={path === current[0]} onClick={() => setOpen(path)}>{path}{state.edits[path] != null ? ' *' : ''}</button></li>)}
+            {built.files.map(([path]) => <li key={path}><button type="button" aria-current={path === current[0]} onClick={() => setOpen(path)}><FileCode aria-hidden="true" />{path}{state.edits[path] != null ? ' *' : ''}</button></li>)}
           </ul>
           <form onSubmit={createFile}>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder={s.newFile} aria-label={s.newFile} />
-            <button type="submit">{s.create}</button>
+            <button type="submit"><Plus aria-hidden="true" />{s.create}</button>
           </form>
         </div>
         <div>
@@ -157,8 +164,8 @@ export default function Studio({ s, t, sources, shots }) {
       </div>
 
       <div className="finish">
-        <button type="button" className="primary" onClick={download}>{t.projDownload} {built.dir}.zip</button>
-        <button type="button" onClick={() => { if (window.confirm(s.confirmReset)) { setState(defaults()); setOpen(null); setZone('loop'); } }}>{s.reset}</button>
+        <button type="button" className="primary" onClick={download}><Download aria-hidden="true" />{t.projDownload} {built.dir}.zip</button>
+        <button type="button" onClick={() => { if (window.confirm(s.confirmReset)) { setState(defaults()); setOpen(null); setZone('loop'); } }}><RotateCcw aria-hidden="true" />{s.reset}</button>
       </div>
       <figure className="code"><figcaption><span>terminal</span><button type="button" data-copy>{t.copy}</button></figcaption><pre><code>{`unzip ${built.dir}.zip\ncd ${built.dir}\nsh prepare.sh\nmake`}</code></pre></figure>
       <p className="meta">{t.projNote} {s.saved}</p>
@@ -199,13 +206,26 @@ function Preview({ s, program, title }) {
       </div>
       <div className="lightbar" style={{ background: view.state.light ? `#${view.state.light}` : 'transparent' }} />
       <div className="vpad">
-        {BUTTONS.map((b) => (
-          <button type="button" key={b} onPointerDown={() => press(b)} onPointerUp={() => release(b)} onPointerLeave={() => release(b)} onPointerCancel={() => release(b)}
-            onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) press(b); }} onKeyUp={() => release(b)}>{b}</button>
-        ))}
+        {BUTTONS.map((b) => {
+          const Icon = PAD_ICONS[b];
+          return (
+          <button type="button" key={b} className={`pb-${b}`} aria-label={b} onPointerDown={() => press(b)} onPointerUp={() => release(b)} onPointerLeave={() => release(b)} onPointerCancel={() => release(b)}
+            onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) press(b); }} onKeyUp={() => release(b)}>{Icon ? <Icon aria-hidden="true" /> : b}</button>
+          );
+        })}
       </div>
-      <button type="button" onClick={restart}>{s.restart}</button>
+      <button type="button" onClick={restart}><RotateCcw aria-hidden="true" />{s.restart}</button>
       <p className="meta">{s.previewNote}</p>
     </div>
   );
+}
+
+function BlockIcon({ type }) {
+  const Icon = ICONS[type];
+  return <Icon className={`ico g-${BLOCKS[type].group}`} aria-hidden="true" />;
+}
+
+function KindIcon({ kind }) {
+  const Icon = KIND_ICONS[kind];
+  return <Icon aria-hidden="true" />;
 }

@@ -1,4 +1,5 @@
 'use client';
+import { Search as SearchIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { findSymbols, loadSymbols, symbolUrl } from './symbols';
@@ -63,7 +64,7 @@ export default function Search({ lang, t }) {
 
   return (
     <>
-      <button type="button" className="searchbtn" onClick={open}><span>{t.search}</span><kbd>Ctrl K</kbd></button>
+      <button type="button" className="searchbtn" onClick={open}><SearchIcon aria-hidden="true" /><span>{t.search}</span><kbd>Ctrl K</kbd></button>
       <dialog ref={dialog} className="search" onClick={(e) => e.target === dialog.current && dialog.current.close()}>
         <input
           autoFocus type="search" value={q} placeholder={t.searchHint} aria-label={t.search}
