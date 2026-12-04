@@ -57,6 +57,8 @@ export default function Shell({ lang, t, groups, children }) {
         <a className="repo" href="https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain" target="_blank" rel="noreferrer">GitHub</a>
       </header>
       <nav className={`side ${menu ? 'open' : ''}`} aria-label={t.menu}>
+        <p>{t.tools}</p>
+        <ul>{[['new', t.projPage], ['libs', t.libsPage]].map(([p, label]) => item(`/${lang}/${p}/`, label))}</ul>
         <p>{t.reference}</p>
         <ul>{ref.map(([p, label]) => item(`/${lang}/${p}/`, label))}</ul>
         {groups.map((g) => (

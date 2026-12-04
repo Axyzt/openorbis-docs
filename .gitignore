@@ -1,3 +1,7 @@
 node_modules
 .next
 out
+public/search/
+public/ai/
+public/llms.txt
+public/llms-full.txt

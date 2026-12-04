@@ -24,6 +24,10 @@ export default async function Home({ params }) {
       <h1>{t.homeTitle}</h1>
       <p className="lead">{t.homeLead}</p>
       <Lookup lang={lang} t={t} />
+      <div className="actions">
+        <Link href={`/${lang}/new/`}><b>{t.projPage}</b><span>{t.projLead}</span></Link>
+        <Link href={`/${lang}/libs/`}><b>{t.libsPage}</b><span>{t.libsPaste}</span></Link>
+      </div>
 
       <h2>{t.homeBuild}</h2>
       <figure className="code">

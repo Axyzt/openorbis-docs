@@ -246,3 +246,18 @@ select option { background: #171c27; }
 .news ul { margin: 0; padding-left: 18px; }
 @media (max-width: 860px) { .side { background: #141a27; backdrop-filter: none; -webkit-backdrop-filter: none; } }
 @media (prefers-reduced-transparency: reduce) { .top, .side, dialog.search { background: #151a25; backdrop-filter: none; } }
+
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 8px 0; }
+.actions a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); box-shadow: var(--edge); color: var(--text); }
+.actions a:hover { border-color: var(--blue); text-decoration: none; }
+.actions b { display: block; color: var(--strong); font-weight: 600; }
+.actions span { font-size: 14px; color: var(--muted); }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.form label, .file { display: block; color: var(--muted); font-size: 14px; }
+.form input { display: block; width: 100%; margin-top: 4px; color: var(--text); }
+input[aria-invalid='true'] { border-color: var(--amber); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.chips button[aria-pressed='true'] { background: color-mix(in srgb, var(--blue) 26%, transparent); border-color: var(--blue); }
+button.primary { background: var(--blue); border-color: var(--blue); color: #08111f; font-weight: 600; padding: 9px 18px; }
+.file { margin: 10px 0; }
+.file input { display: block; margin-top: 4px; max-width: 100%; }
